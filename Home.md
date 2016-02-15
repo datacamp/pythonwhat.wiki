@@ -18,9 +18,9 @@ These resources are hold in a `State` object inside `pythonwhat` and are initial
 
 # How to use it?
 
-Tons of SCT examples are available in the [source files of the introduction to Python course](www.github.com/datacamp/courses-intro-to-python). In the `chapterX.md` files there, you can see the SCTs that have been written for several exercises.
+Tons of SCT examples are available in the [source files of the introduction to Python course](http://www.github.com/datacamp/courses-intro-to-python). In the `chapterX.md` files there, you can see the SCTs that have been written for several exercises.
 
 This wiki features some additional use cases, with an explanation for several helper test functions that can be used and why to use them.
 
 # About this wiki
-This documentation lists the current functionality available in `pythonwhat`, together with examples. Different use cases and subtleties are pointed out. For details concerning all functions, refer to the documentation. After reading through this documentation, writing SCTs yourself for DataCamp hopefully becomes a painless experience. If this is not the case and you think improvements to `pythonwhat` and this documentation are possible, [please let us know](mailto:content-engineering@datacamp.com]!
+This documentation lists the current functionality available in `pythonwhat`, together with examples. Different use cases and subtleties are pointed out. For details concerning all functions, refer to the documentation. After reading through this documentation, writing SCTs yourself for DataCamp hopefully becomes a painless experience. If this is not the case and you think improvements to `pythonwhat` and this documentation are possible, [please let us know](mailto:content-engineering@datacamp.com)!
