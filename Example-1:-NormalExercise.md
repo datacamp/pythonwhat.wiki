@@ -40,7 +40,7 @@ This SCT will correctly grade the student's code and generates some basic feedba
 
     msg = "Print out the resulting object, `s`!"
     test_function("print",
-                  undefined_msg = msg,
+                  not_called_msg = msg,
                   incorrect_msg = msg)
     success_msg("Great job!")
     ```
