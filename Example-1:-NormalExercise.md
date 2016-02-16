@@ -22,7 +22,7 @@ The following SCT can be written for this exercise:
     success_msg("Great job!")
     ```
 
-- `test_function()` tests whether the student has called the function `sum()` and `print()` with the correct arguments. `pythonwhat` parses the entire student's submission to see whether the functions were called in a similar fashion. The actual value of the arguments is checked: `sum([0,1,2,3,4,5,6,7,8,9])` would also be accepted, for example. There are many arguments you can specify for `test_function()`; check the in-package documentation.
+- `test_function()` tests whether the student has called the function `sum()` and `print()` with the correct arguments. `pythonwhat` parses the entire student's submission to see whether the functions were called in a similar fashion. The actual value of the arguments is checked. There are many arguments you can specify for `test_function()`; check the in-package documentation.
 - `test_object()` here tests whether the resulting object `s` is defined by the student, and whether its value corresponds to the value `s` in the solution environment.
 - Finally, `success_msg()` specifies the success message that has to be displayed in case the student solved the exercise correctly.
 
@@ -31,7 +31,7 @@ This SCT will correctly grade the student's code and generates some basic feedba
     ```{python}
     test_function("sum", 
                   not_called_msg = "Don't forget to call `sum()` to calculate what's instructed!",
-                  incorrect_msg = "Pass the correct argument to `sum()` in order to calculate what's asked for.")
+                  incorrect_msg = "Pass the correct argument to `sum()` in order to calculate what's asked for. Use `range()` here.")
 
     msg = "Don't forget to assign the correct value you calculated with `sum()` to `s`."
     test_object("s", 
