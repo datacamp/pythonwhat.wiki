@@ -6,7 +6,7 @@ In some exercises, you want your students to code a for loop and you want to che
 
     # Update the row correctly each loop
     for n in range(2, 20):
-        fib[n] = fib[n-2] + fib[n-1]
+        fib.append(fib[n-2] + fib[n-1])
     ```
 
 The SCT could look like this:
