@@ -14,7 +14,7 @@ Multiple choice exercises are straightforward to test. Use `test_mc()` to provid
     Use wikipedia!
     
     *** =sct
-    ```{r,eval=FALSE}
+    ```{python}
     test_mc(correct = 3, 
             msgs = ["That's someone who makes soups.",
                     "That's a clown who likes burgers.",
