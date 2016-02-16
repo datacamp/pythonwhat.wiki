@@ -15,13 +15,13 @@ The SCT could look like this:
     msg = "You have to iterate over `range(2, 20)`"
     test_for_loop(index = 1,
                   for_iter = lambda msg=msg: test_function("range", 
-                                                          undefined_msg = msg, 
+                                                          not_called_msg = msg, 
                                                           incorrect_msg = msg))
 
-    def test_for_body:
+    def test_for_body():
         msg = "Make sure your row, `fib`, updates correctly"
         test_object_after_expression("fib",
-                                     extra_vars = { "fib": [0, 1, 1, 2] },
+                                     extra_env = { "fib": [0, 1, 1, 2] },
                                      context_vals = [4],
                                      undefined_msg = msg,
                                      incorrect_msg = msg)
@@ -34,7 +34,7 @@ This SCT consists of two parts:
 - The first `test_for_loop()` tests if the loop with index 1 loops over the correct range. It uses:
 
   - `index = 1`: we want to test the first `for` loop
-  - `for_iter = ...`: represents the test(s) that have to be run on the iterator part of the loop. In this case a `lambda` function which holds one `test_function("range",...)` is passed. The iterator part of the first loop of the student's code is extracted, and compared with the same part in the solution code (`range(2,20)`) with a `test_function("range", ...)`.
+  - `for_iter = ...`: represents the test(s) that have to be run on the sequence part of the loop. In this case a `lambda` function which holds one `test_function()` is passed. The sequence part of the first loop of the student's code is extracted, and compared with the same part in the solution code (`range(2,20)`) with a `test_function("range", ...)`.
 
 - The second `test_for_loop` tests if the loop with index 1 updates `fib` correctly. It uses:
 
@@ -45,4 +45,4 @@ If you have a look at the definition of this function, you see that it runs a `t
      - `extra_vars = { "fib": [0, 1, 1, 2] }`: when running the body of the for loop, the environments will be updated with these variables. In this case this means that before the body is ran, `fib` will be initialised to `[0, 1, 1, 2]`. 
      - `context_vals = [4]`: this argument contains the values of the loop's variable. In the solution code, for example, there will be one: `n`. This means that `n` will be initialised to `4` in the solution environment when the body of the for loop is run. We could name `n` anything we want in the student environment, as long as the functionality remains the same.
 
-You may have noticed that the helper functions that are used within `test_for_loop()` contain feedback messages as well. When they are used within a `test_for_loop()`, these messages will automatically be extended with "in the `for` loop on line ___.". To avoid this extension, you could set the option `expand_message = False` in `test_for_loop()`.
+You may have noticed that the helper functions that are used within `test_for_loop()` contain feedback messages as well. When they are used within a `test_for_loop()`, these messages will automatically be extended with "in the ___ of the `for` loop on line ___.". To avoid this extension, you could set the option `expand_message = False` in `test_for_loop()`.
