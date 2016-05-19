@@ -11,8 +11,11 @@ When a student starts an exercise on DataCamp, a Python session is started and t
 When a student submits an answer, his or her code is executed and the output is shown in the student's browser. Also the solution of the exercise (that the course author has coded) is run in another environment. There are a few important resources to correct a student's code:
 
 - The student's code as text <-> the solution's code as text
+  Something about `test_function()`/`test_student_typed()` here
 - The student's end environment <-> the solution's end environment
+  Something about `test_object()` here
 - The output of the evaluation of the student's code
+  SOmething about `test_output_contains()` here
 
 These resources are hold in a `State` object inside `pythonwhat` and are initialised each time `test_exercise()` is called. In your Python SCTs, you can use a variety of `pythonwhat` helper functions to test these resources. If one of these helper test functions fail, the corresponding feedback will be sent to the student. If no test function fails, a success message is sent to the student. This message can be set by using the `success_msg()` helper function.
 
