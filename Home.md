@@ -34,6 +34,7 @@ This wiki features some additional use cases, with an explanation for several he
 - If ... else ... constructs: [`test_if_else()`](https://github.com/datacamp/pythonwhat/wiki#test_if_else)
 - For loops: [`test_for_loop()`](https://github.com/datacamp/pythonwhat/wiki#test_for_loop)
 - While loops: [`test_while_loop()`](https://github.com/datacamp/pythonwhat/wiki#test_while_loop)
+- Context managers, the with statement: [`test_with()`](https://github.com/datacamp/pythonwhat/wiki#test_with)
 
 Note that each of these functions also have a detailed documentation in the `/doc` folder.
 
@@ -410,6 +411,10 @@ Since a lot of the logic of `test_if_else()` and `test_for_loop()` can be applie
     test_while_loop(index = 1,
                     test = sct_on_condition_test,
                     body = lambda: test_expression_output({"a":4}))    
+
+## `test_with()`
+
+This is not yet implemented but will be added soon.
 
 # About this wiki
 This documentation lists the current functionality available in `pythonwhat`, together with examples. Different use cases and subtleties are pointed out. For details concerning all functions, refer to the documentation. After reading through this documentation, writing SCTs yourself for DataCamp hopefully becomes a painless experience. If this is not the case and you think improvements to `pythonwhat` and this documentation are possible, [please let us know](mailto:content-engineering@datacamp.com)!
