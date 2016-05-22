@@ -31,6 +31,7 @@ This wiki features some additional use cases, with an explanation for several he
 - Value of object in ending scope: [`test_object()`](https://github.com/datacamp/pythonwhat/wiki#test_object)
 - Usage of function: [`test_function()`](https://github.com/datacamp/pythonwhat/wiki#test_function)
 - Usage of operators: [`test_operator()`](https://github.com/datacamp/pythonwhat/wiki#test_operator)
+- For loops: [`test_for_loop()`](https://github.com/datacamp/pythonwhat/wiki#test_for_loop)
 
 Note that each of these functions also have a detailed documentation in the `/doc` folder.
 
@@ -105,7 +106,11 @@ Defining custom feedback will make your SCTs longer and they may be error prone 
 
 ## `test_output_contains()`
 
-We can test the output of the student contains by using `test_output_contains(text, pattern = True, not_typed_msg = None)`. This test will compare the given text with the text in the student's output and see if we have a match. You can use regular expressions or not, that's completely up to you.
+    test_output_contains(text,
+                         pattern=True,
+                         no_output_msg=None)
+
+We can test the output of the student contains by using `test_output_contains()`. This test will compare the given text with the text in the student's output and see if we have a match. You can use regular expressions or not, that's completely up to you.
 
 Here's an example of an exercise with `test_student_typed()`, suppose the solution looks like this:
 
@@ -133,15 +138,15 @@ Notice that we set `pattern` to `False`, this will cause `test_output_contains()
 
 We also used `no_output_msg` here, which will control the feedback given to the student when `test_output_contains()` doesn't pass.
 
-## Test an object in the ending scope: `test_object()`
-
-You can use `pythonwhat` to test the value of an object in the scope after the student's code has been executed. For this, we use:
+## `test_object()`
 
 test_object(name,
             eq_condition="equal",
             do_eval=True,
             undefined_msg=None,
             incorrect_msg=None)
+
+You can use `pythonwhat` to test the value of an object in the scope after the student's code has been executed. For this, we use `test_object()`.
 
 This simply tests whether the object with name `name` has the same value after executing the solution code as it does after executing the student code. Suppose we have the following solution:
 
@@ -169,8 +174,6 @@ Like with every SCT function, you can return custom feedback using `undefined_ms
 
 ## `test_function()`
 
-Suppose we want to test whether the student used a function. We could use `test_student_typed`, but when we specifically want to test if a function is used we can do better. In this case, use
-
     test_function(name,
                   index=1,
                   args=None,
@@ -179,6 +182,8 @@ Suppose we want to test whether the student used a function. We could use `test_
                   do_eval=True,
                   not_called_msg=None,
                   incorrect_msg=None)
+
+Suppose we want to test whether the student used a function. We could use `test_student_typed()`, but when we specifically want to test if a function is used we can do better. In this case, use `test_function()`.
 
 This will help you test whether a function with name `name` is used in the same way in the student environment as in the solution environment. Here's an example of an exercise with `test_function()`, suppose the solution looks like this:
 
@@ -210,8 +215,6 @@ This is a more robust way to test whether `round()` is used without having to de
 
 ## `test_operator()`
 
-Suppose you want the student to do some very basic operations using the `*` and the `**` operator. You could just ask the student to do some calculations and assign the result to a variable, `result` for example, and check that variable using `test_object()`. However this won't allow you to give the student very tailored feedback. Suppose you want to check if the student uses `**` and tell him/her if he/she doesn't! `test_object()` won't allow you to check this kind of specifics as it only checks resulting objects in the end environment. Luckily, you can use another helper function,
-
     def test_operator(index=1,
                       eq_condition="equal",
                       used=None,
@@ -219,6 +222,8 @@ Suppose you want the student to do some very basic operations using the `*` and 
                       not_found_msg=None,
                       incorrect_op_msg=None,
                       incorrect_result_msg=None)
+
+Suppose you want the student to do some very basic operations using the `*` and the `**` operator. You could just ask the student to do some calculations and assign the result to a variable, `result` for example, and check that variable using `test_object()`. However this won't allow you to give the student very tailored feedback. Suppose you want to check if the student uses `**` and tell him/her if he/she doesn't! `test_object()` won't allow you to check this kind of specifics as it only checks resulting objects in the end environment. Luckily, you can use another helper function, `test_operator()`.
 
 For examle, you want your student to calculate the future value of 100 dollar after 6 years. The interest rate is given as 6% and you are using compound interest. This means the result has to be `100 * 1.06 ** 6`, so the solution code would be.
     
@@ -269,7 +274,7 @@ You already know the helper functions `test_object()` and `test_function()` from
  
 This SCT will be more forgiving, but the result is still checked with `test_object()` so the student will still have to calculate the correct value. This time, however, it is not checked by `test_operator()` because `do_eval = False`. `used = ["**"]` is used to tell the system to only check on the `**` operator for the first operation group. For more information on all arguments of `test_operator()`, check its documentation.
 
-## 3
+## `test_for_loop()`
 
 In some exercises, you want your students to code a for loop and you want to check whether it behaves correctly. So what to do now? Luckily, there's a helper function for that as well. Suppose you want the student to implement an algorithm that calculates fibonacci's row (until `n = 20`) using a simple for loop. The solution could look like this:
 
