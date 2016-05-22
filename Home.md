@@ -33,7 +33,7 @@ This wiki features some additional use cases, with an explanation for several he
 - Usage of operators: [`test_operator()`](https://github.com/datacamp/pythonwhat/wiki#test_operator)
 - If ... else ... constructs: [`test_if_else()`](https://github.com/datacamp/pythonwhat/wiki#test_if_else)
 - For loops: [`test_for_loop()`](https://github.com/datacamp/pythonwhat/wiki#test_for_loop)
-- While loops: [`test_for_loop()`](https://github.com/datacamp/pythonwhat/wiki#test_while_loop)
+- While loops: [`test_while_loop()`](https://github.com/datacamp/pythonwhat/wiki#test_while_loop)
 
 Note that each of these functions also have a detailed documentation in the `/doc` folder.
 
