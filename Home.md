@@ -314,7 +314,7 @@ You'll need to use `test_if_else()` as follows,
                  body = lambda: test_function("print")
                  orelse = lambda: test_function("print"))
 
-In `test_if_else`, you pass a custom defined function, `sct_on_condition_test` to the `test` argument. This part of the SCT is used to test the condition test of that `if` statement`, `a < 5` in the solution. In this custom defined function, `sct_on_condition_test()` you see that we wrote 3 helper functions: `test_expression_result({a: ...})`. Since this custom defined function is passed to the `test` argument in `test_if_else`, these 3 `test_expression_result()` functions in its definition are executed on the condition test part of the `if` statement: `a < 5` in the solution. The function `test_expression_result()` will check whether executing expression in this condition test, `a < 5`, with inputs `{a: 4}`, `{a: 5}` and `{a: 6}` will have the same result in the student code as it has in the solution code. In this case, `a < 5` with `{a: 4}` results in `4 < 5` so the result will be `True` in the solution code. If the condition test is not `a < 5` in the student code, but `a < 3`, the result with `{a: 4}` will be `4 < 3` in the student code, and this will result in `False`. This means the SCT would fail and the system knows the condition test of the first `if` statement is not equivalent in the student and solution code.
+In `test_if_else`, you pass a custom defined function, `sct_on_condition_test` to the `test` argument. This part of the SCT is used to test the condition test of that `if` statement, `a < 5` in the solution. In this custom defined function, `sct_on_condition_test()` you see that we wrote 3 helper functions: `test_expression_result({a: ...})`. Since this custom defined function is passed to the `test` argument in `test_if_else`, these 3 `test_expression_result()` functions in its definition are executed on the condition test part of the `if` statement: `a < 5` in the solution. The function `test_expression_result()` will check whether executing expression in this condition test, `a < 5`, with inputs `{a: 4}`, `{a: 5}` and `{a: 6}` will have the same result in the student code as it has in the solution code. In this case, `a < 5` with `{a: 4}` results in `4 < 5` so the result will be `True` in the solution code. If the condition test is not `a < 5` in the student code, but `a < 3`, the result with `{a: 4}` will be `4 < 3` in the student code, and this will result in `False`. This means the SCT would fail and the system knows the condition test of the first `if` statement is not equivalent in the student and solution code.
 
 If we only have to check one helper SCT function on a part of the if statement, we can use a lambda function instead of a custom defined function (this is less verbose). For example, on the `body` and `else` parts of the `if` statement we only check whether the `print()` function is used with the correct argument each time.
 
@@ -344,6 +344,9 @@ The SCT could look like this:
     
     *** =sct
     ```{python}
+    # We're testing the SAME for loop with two different test_for_loop() funtion
+    # It CAN also be done in the same test_for_loop(), but I find this cleaner
+
     msg = "You have to iterate over `range(2, 20)`"
     test_for_loop(index = 1,
                   for_iter = lambda msg=msg: test_function("range", 
@@ -361,7 +364,7 @@ The SCT could look like this:
                   body = test_for_body)
     ```
 
-This SCT consists of two parts: 
+This SCT consists of two parts, note that for both of the `test_for_loops()`, `index = 1`. This means they BOTH test the same `for` loop, writing it like this just makes it more readable. It could perfectly be written in one `test_for_loop()`.
 
 - The first `test_for_loop()` tests if the loop with index 1 loops over the correct range. It uses:
 
@@ -379,6 +382,7 @@ If you have a look at the definition of this function, you see that it runs a `t
 
 You may have noticed that the helper functions that are used within `test_for_loop()` contain feedback messages as well. When they are used within a `test_for_loop()`, these messages will automatically be extended with "in the ___ of the `for` loop on line ___.". To avoid this extension, you could set the option `expand_message = False` in `test_for_loop()`.
 
+For more information, also check the package documentation.
 
 # About this wiki
 This documentation lists the current functionality available in `pythonwhat`, together with examples. Different use cases and subtleties are pointed out. For details concerning all functions, refer to the documentation. After reading through this documentation, writing SCTs yourself for DataCamp hopefully becomes a painless experience. If this is not the case and you think improvements to `pythonwhat` and this documentation are possible, [please let us know](mailto:content-engineering@datacamp.com)!
