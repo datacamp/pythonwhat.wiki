@@ -25,11 +25,38 @@ Tons of SCT examples are available in the [source files of the introduction to P
 
 This wiki features some additional use cases, with an explanation for several helper test functions that can be used and why to use them.
 
-## 1
-Suppose the exercise asks the student to calculate the sum of all single-digit numbers and to assign this result to `s`. This result should also be printed to the console.
+## Test a multiple choice exercise: `test_mc()`
 
-The solution chunk for this exercise could look as follows:
+Multiple choice exercises are straightforward to test. Use `test_mc(correct, msg)` to provide tailored feedback for both incorrect as correct submission. Below is the code for a multiple choice exercise example, with an SCT that uses `test_mc`:
 
+    --- type:MultipleChoiceExercise xp:50 skills:1
+    ## Multiple Choice Exercise Title
+    
+    Who is the author of the Python programming language?
+    
+    *** =instructions
+    - Roy Co
+    - Ronald McDonald
+    - Guido van Rossum
+    
+    *** =hint
+    Use wikipedia!
+    
+    *** =sct
+    ```{python}
+    test_mc(correct = 3, 
+            msgs = ["That's someone who makes soups.",
+                    "That's a clown who likes burgers.",
+                    "Correct!"])
+    ```
+
+The first argument of `test_mc()`, `correct`, should be the number of the correct answer in the list. The `msgs` argument should be a list of strings with a length equal to the number of possible options. It is encouraged to provide feedback messages that are informative and tailored to the content. Make sure to correctly order the feedback message such that it corresponds to the possible answers that are listed in the instructions tab. Notice here that you have to specify the success message together with the feedback message in case of an incorrect option.
+
+## Test what the student typed: `test_student_typed()`
+
+Sometimes we want to test the things that the student typed. We do this by using `test_student_typed(text, pattern = True, not_typed_msg = None)`. This test will compare the given text with the text in the student's code and see if we have a match. You can use regular expressions or not, that's completely up to you.
+
+Here's an example of an exercise with `test_student_typed()`, suppose the solution looks like this:
 
     *** =solution
     ```{python}
@@ -40,40 +67,130 @@ The solution chunk for this exercise could look as follows:
     print(s)
     ```
 
-The following SCT can be written for this exercise:
+The following SCT tests whether the student typed `"sum(range("`:
 
     *** =sct
     ```{python}
-    test_function("sum")
-    test_object("s")
-    test_function("print")
+    test_student_typed("sum(range(", pattern = False)
     success_msg("Great job!")
     ```
 
-- `test_function()` tests whether the student has called the function `sum()` and `print()` with the correct arguments. `pythonwhat` parses the entire student's submission to see whether the functions were called in a similar fashion. The actual value of the arguments is checked. There are many arguments you can specify for `test_function()`; check the in-package documentation.
-- `test_object()` here tests whether the resulting object `s` is defined by the student, and whether its value corresponds to the value `s` in the solution environment.
-- Finally, `success_msg()` specifies the success message that has to be displayed in case the student solved the exercise correctly.
+Notice that we set `pattern` to `False`, this will cause `test_student_typed()` to search for the pure string, no patterns are used. This SCT is not that robust though, it won't accept something like `sum(  range(10) )`. This is why we should always use [regular expressions](https://docs.python.org/3.5/library/re.html) in `test_student_typed`. For example:
 
-This SCT will correctly grade the student's code and generates some basic feedback. However, in a lot of cases you want to show the student some custom, tailored feedback. In this case you can use some extra built-in arguments for the helper functions:
-
+    *** =sct
     ```{python}
-    test_function("sum", 
-                  not_called_msg = "Don't forget to call `sum()` to calculate what's instructed!",
-                  incorrect_msg = "Pass the correct argument to `sum()` in order to calculate what's asked for. Use `range()` here.")
-
-    msg = "Don't forget to assign the correct value you calculated with `sum()` to `s`."
-    test_object("s", 
-                undefined_msg = msg,
-                incorrect_msg = msg)
-
-    msg = "Print out the resulting object, `s`!"
-    test_function("print",
-                  not_called_msg = msg,
-                  incorrect_msg = msg)
+    test_student_typed(/sum\s*\(\s*range\s*\(/, not_typed_msg="You didn't use `range()` inside `sum()`.")
     success_msg("Great job!")
     ```
+
+We also used `not_typed_msg` here, which will control the feedback given to the student when `test_student_typed()` doesn't pass. Note that `success_msg()` is used here, this is the message that is shown when the SCT has passed.
 
 Defining custom feedback will make your SCTs longer and they may be error prone (typos, etc.), but generally they will create a personalised feeling for the end user, the student. The standard generated feedback will also guide your student's to the correct answer, but the feedback will be computer generated and this may reflect on the user's experience. Whatever approach you choose, is up to you! 
+
+## Test if something is printed to the output: `test_output_contains()`
+
+We can test the output of the student contains by using `test_output_contains(text, pattern = True, not_typed_msg = None)`. This test will compare the given text with the text in the student's output and see if we have a match. You can use regular expressions or not, that's completely up to you.
+
+Here's an example of an exercise with `test_student_typed()`, suppose the solution looks like this:
+
+    *** =solution
+    ```{python}
+    # Print the "This is some ... stuff" to the shell
+    print("This is some weird stuff")
+    ```
+
+The following SCT tests whether the student outputs `This is some weird stuff`:
+
+    *** =sct
+    ```{python}
+    test_output_contains("This is some weird stuff", pattern = False)
+    success_msg("Great job!")
+    ```
+
+Notice that we set `pattern` to `False`, this will cause `test_output_contains()` to search for the pure string, no patterns are used. This SCT is not that robust though, it won't accept some output like `This is some cool stuff`. If we want to check for patterns in the output, we should always use [regular expressions](https://docs.python.org/3.5/library/re.html) in `test_output_contains`. For example:
+
+    *** =sct
+    ```{python}
+    test_output_contains(/This is some \w* stuff/, no_output_msg = "Print out `This is some ... stuff` to the output, fill in `...` with a word you like.")
+    success_msg("Great job!")
+    ```
+
+We also used `no_output_msg` here, which will control the feedback given to the student when `test_output_contains()` doesn't pass.
+
+## Test an object in the ending scope: `test_object()`
+
+You can use `pythonwhat` to test the value of an object in the scope after the student's code has been executed. For this, we use:
+
+test_object(name,
+            eq_condition="equal",
+            do_eval=True,
+            undefined_msg=None,
+            incorrect_msg=None)
+
+This simply tests whether the object with name `name` has the same value after executing the solution code as it does after executing the student code. Suppose we have the following solution:
+
+    *** =solution
+    ```{python}
+    # How much is 3 times 5, assign to result
+    result = 3 * 5
+    ```
+
+To test this we simply use:
+
+    *** =sct
+    ```{python}
+    test_object("result")
+    success_msg("Great job!")
+    ```
+
+This SCT will test if the variable `result` has the same ending value in the student scope has it has in the solution scope. In the solution scope, `result` will be `15`, so the SCT will pass as long as `result` ends as `15` in the student scope. This code will pass:
+
+    result = 5
+    result += 5
+    result + =5
+
+Like with every SCT function, you can return custom feedback using `undefined_msg` and `incorrect_msg`. For a complete overview of the arguments and their meaning, have a look at the function documentation.
+
+## Test if a function is used correctly: `test_function()`
+
+Suppose we want to test whether the student used a function. We could use `test_student_typed`, but when we specifically want to test if a function is used we can do better. In this case, use
+
+    test_function(name,
+                  index=1,
+                  args=None,
+                  keywords=None,
+                  eq_condition="equal",
+                  do_eval=True,
+                  not_called_msg=None,
+                  incorrect_msg=None)
+
+This will help you test whether a function with name `name` is used in the same way in the student environment as in the solution environment. Here's an example of an exercise with `test_function()`, suppose the solution looks like this:
+
+    *** =solution
+    ```{python}
+    # This is pi
+    pi = 3.141592653589793
+
+    # Round pi to 3 digits
+    r_pi = round(pi, 3)
+    ```
+The following SCT tests whether the `round()` function is used correctly:
+
+    *** =sct
+    ```{python}
+    test_function("round")
+    success_msg("Great job!")
+    ```
+
+This is a more robust way to test whether `round()` is used without having to deal with patterns in `test_student_typed()`. `test_function()` tests whether the student has called the function `round()` and checks whether the values of the arguments are the same as in the solution. So in this case, it tests wether `round()` is used with its first argument equal to `3.141592653589793` and the second argument equal to `3`. However, it's possible to check whether a function is used and only check specific positional arguments. For example: `test_function("round", args=[0])` will only test whether the first argument's value is `3.141592653589793`. A student's code with `round(pi, 5)` instead of `round(pi, 3)` would pass this SCT. For an explanation of all the arguments, have a look at the function documentation. `test_function()` will automatically generate some basic feedback, however for more tailored feedback you should use `not_called_msg` and `incorrect_msg`.
+
+    *** =sct
+    ```{python}
+    test_function("round",
+                  not_called_msg = "You did not call `round()` to round the irrational number, `pi`.",
+                  incorrect_msg = "Be sure to round `pi` to `3` digits.`)
+    success_msg("Great job!")
+    ```
 
 ## 2
 
@@ -176,32 +293,6 @@ If you have a look at the definition of this function, you see that it runs a `t
 
 You may have noticed that the helper functions that are used within `test_for_loop()` contain feedback messages as well. When they are used within a `test_for_loop()`, these messages will automatically be extended with "in the ___ of the `for` loop on line ___.". To avoid this extension, you could set the option `expand_message = False` in `test_for_loop()`.
 
-# 4
-
-Multiple choice exercises are straightforward to test. Use `test_mc()` to provide tailored feedback for both incorrect as correct submission. Below is the code for a multiple choice exercise example, with an SCT that uses `test_mc()`:
-
-    --- type:MultipleChoiceExercise xp:50 skills:1
-    ## Multiple Choice Exercise Title
-    
-    Who is the author of the Python programming language?
-    
-    *** =instructions
-    - Roy Co
-    - Ronald McDonald
-    - Guido van Rossum
-    
-    *** =hint
-    Use wikipedia!
-    
-    *** =sct
-    ```{python}
-    test_mc(correct = 3, 
-            msgs = ["That's someone who makes soups.",
-                    "That's a clown who likes burgers.",
-                    "Correct!"])
-    ```
-
-The first argument of `test_mc()`, `correct`, should be the number of the correct answer in the list. The `msgs` argument should be a list of strings with a length equal to the number of possible options. It is encouraged to provide feedback messages that are informative and tailored to the content. Make sure to correctly order the feedback message such that it corresponds to the possible answers that are listed in the instructions tab. Notice here that you have to specify the success message together with the feedback message in case of an incorrect option.
 
 # About this wiki
 This documentation lists the current functionality available in `pythonwhat`, together with examples. Different use cases and subtleties are pointed out. For details concerning all functions, refer to the documentation. After reading through this documentation, writing SCTs yourself for DataCamp hopefully becomes a painless experience. If this is not the case and you think improvements to `pythonwhat` and this documentation are possible, [please let us know](mailto:content-engineering@datacamp.com)!
