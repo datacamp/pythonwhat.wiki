@@ -23,9 +23,16 @@ These resources are hold in a `State` object inside `pythonwhat` and are initial
 
 Tons of SCT examples are available in the [source files of the introduction to Python course](http://www.github.com/datacamp/courses-intro-to-python). In the `chapterX.md` files there, you can see the SCTs that have been written for several exercises.
 
-This wiki features some additional use cases, with an explanation for several helper test functions that can be used and why to use them.
+This wiki features some additional use cases, with an explanation for several helper test functions that can be used and why to use them. This is an overview of tests (click on the functions for details)
 
-## Test a multiple choice exercise: `test_mc()`
+- Multiple choice exercises: [`test_mc()`](https://github.com/datacamp/pythonwhat/wiki#test_mc)
+- What student typed: [`test_student_typed()`](https://github.com/datacamp/pythonwhat/wiki#test_student_typed)
+- Which output is generated: [`test_output_contains()`](https://github.com/datacamp/pythonwhat/wiki#test_output_contains)
+- Value of object in ending scope: [`test_object()`](https://github.com/datacamp/pythonwhat/wiki#test_object)
+- Usage of function: [`test_function()`](https://github.com/datacamp/pythonwhat/wiki#test_function)
+- Usage of operators: [`test_operator()`](https://github.com/datacamp/pythonwhat/wiki#test_operator)
+
+## `test_mc()`
 
 Multiple choice exercises are straightforward to test. Use `test_mc(correct, msg)` to provide tailored feedback for both incorrect as correct submission. Below is the code for a multiple choice exercise example, with an SCT that uses `test_mc`:
 
@@ -52,7 +59,7 @@ Multiple choice exercises are straightforward to test. Use `test_mc(correct, msg
 
 The first argument of `test_mc()`, `correct`, should be the number of the correct answer in the list. The `msgs` argument should be a list of strings with a length equal to the number of possible options. It is encouraged to provide feedback messages that are informative and tailored to the content. Make sure to correctly order the feedback message such that it corresponds to the possible answers that are listed in the instructions tab. Notice here that you have to specify the success message together with the feedback message in case of an incorrect option.
 
-## Test what the student typed: `test_student_typed()`
+## `test_student_typed()`
 
 Sometimes we want to test the things that the student typed. We do this by using `test_student_typed(text, pattern = True, not_typed_msg = None)`. This test will compare the given text with the text in the student's code and see if we have a match. You can use regular expressions or not, that's completely up to you.
 
@@ -87,7 +94,7 @@ We also used `not_typed_msg` here, which will control the feedback given to the 
 
 Defining custom feedback will make your SCTs longer and they may be error prone (typos, etc.), but generally they will create a personalised feeling for the end user, the student. The standard generated feedback will also guide your student's to the correct answer, but the feedback will be computer generated and this may reflect on the user's experience. Whatever approach you choose, is up to you! 
 
-## Test if something is printed to the output: `test_output_contains()`
+## `test_output_contains()`
 
 We can test the output of the student contains by using `test_output_contains(text, pattern = True, not_typed_msg = None)`. This test will compare the given text with the text in the student's output and see if we have a match. You can use regular expressions or not, that's completely up to you.
 
@@ -151,7 +158,7 @@ This SCT will test if the variable `result` has the same ending value in the stu
 
 Like with every SCT function, you can return custom feedback using `undefined_msg` and `incorrect_msg`. For a complete overview of the arguments and their meaning, have a look at the function documentation.
 
-## Test if a function is used correctly: `test_function()`
+## `test_function()`
 
 Suppose we want to test whether the student used a function. We could use `test_student_typed`, but when we specifically want to test if a function is used we can do better. In this case, use
 
@@ -192,12 +199,21 @@ This is a more robust way to test whether `round()` is used without having to de
     success_msg("Great job!")
     ```
 
-## 2
+## `test_operator()`
 
-Suppose you want the student to do some very basic operations using the `*` and the `**` operator. You could just ask the student to do some calculations and assign the result to a variable, `result` for example, and check that variable using `test_object()`. However this won't allow you to give the student very tailored feedback. Suppose you want to check if the student uses `**` and tell him/her if he/she doesn't! `test_object()` won't allow you to check this kind of specifics as it only checks resulting objects in the end environment. Luckily, you can use another helper function: `test_operator()`. 
+Suppose you want the student to do some very basic operations using the `*` and the `**` operator. You could just ask the student to do some calculations and assign the result to a variable, `result` for example, and check that variable using `test_object()`. However this won't allow you to give the student very tailored feedback. Suppose you want to check if the student uses `**` and tell him/her if he/she doesn't! `test_object()` won't allow you to check this kind of specifics as it only checks resulting objects in the end environment. Luckily, you can use another helper function,
 
-You want your student to calculate the future value of 100 dollar after 6 years. The interest rate is given as 6% and you are using compound interest. This means the result has to be `100 * 1.06 ** 6`, so the solution code would be.
+    def test_operator(index=1,
+                      eq_condition="equal",
+                      used=None,
+                      do_eval=True,
+                      not_found_msg=None,
+                      incorrect_op_msg=None,
+                      incorrect_result_msg=None)
+
+For examle, you want your student to calculate the future value of 100 dollar after 6 years. The interest rate is given as 6% and you are using compound interest. This means the result has to be `100 * 1.06 ** 6`, so the solution code would be.
     
+    *** =solution
     ```{python}
     # Calculate the future value of 100 dollar: result
     result = 100 * 1.06 ** 6
@@ -208,6 +224,7 @@ You want your student to calculate the future value of 100 dollar after 6 years.
 
 The SCT might look something like this,
 
+    *** =sct
     ```{python}
     test_operator(index = 1)
 
@@ -228,6 +245,7 @@ You already know the helper functions `test_object()` and `test_function()` from
 
 `test_operator()` takes some additional arguments for further customisation and tailored feedback messages. For example, you can use it as follows to just check whether the student used the `**` operator in his/her first operation and give custom feedback:
 
+    *** =sct
     ```{python}
     test_operator(index = 1, used = ["**"], do_eval = False,
                   incorrect_op_msg = "A little tip: you should use `**` to do this calculation.")
