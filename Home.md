@@ -32,9 +32,14 @@ This wiki features some additional use cases, with an explanation for several he
 - Usage of function: [`test_function()`](https://github.com/datacamp/pythonwhat/wiki#test_function)
 - Usage of operators: [`test_operator()`](https://github.com/datacamp/pythonwhat/wiki#test_operator)
 
+Note that each of these functions also have a detailed documentation in the `/doc` folder.
+
 ## `test_mc()`
 
-Multiple choice exercises are straightforward to test. Use `test_mc(correct, msg)` to provide tailored feedback for both incorrect as correct submission. Below is the code for a multiple choice exercise example, with an SCT that uses `test_mc`:
+    test_mc(correct,
+            msgs)
+
+Multiple choice exercises are straightforward to test. Use `test_mc()` to provide tailored feedback for both incorrect as correct submission. Below is the code for a multiple choice exercise example, with an SCT that uses `test_mc`:
 
     --- type:MultipleChoiceExercise xp:50 skills:1
     ## Multiple Choice Exercise Title
@@ -61,7 +66,11 @@ The first argument of `test_mc()`, `correct`, should be the number of the correc
 
 ## `test_student_typed()`
 
-Sometimes we want to test the things that the student typed. We do this by using `test_student_typed(text, pattern = True, not_typed_msg = None)`. This test will compare the given text with the text in the student's code and see if we have a match. You can use regular expressions or not, that's completely up to you.
+    test_student_typed(text,
+                       pattern=True,
+                       not_typed_msg=None)
+
+Sometimes we want to test the things that the student typed. We do this by using `test_student_typed()`. This test will compare the given text with the text in the student's code and see if we have a match. You can use regular expressions or not, that's completely up to you.
 
 Here's an example of an exercise with `test_student_typed()`, suppose the solution looks like this:
 
