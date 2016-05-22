@@ -25,10 +25,183 @@ Tons of SCT examples are available in the [source files of the introduction to P
 
 This wiki features some additional use cases, with an explanation for several helper test functions that can be used and why to use them.
 
-- [**Example 1: NormalExercise**](https://github.com/datacamp/pythonwhat/wiki/Example-1:-NormalExercise)
-- [**Example 2: NormalExercise**](https://github.com/datacamp/pythonwhat/wiki/Example-2:-NormalExercise)
-- [**Example 3: NormalExercise**](https://github.com/datacamp/pythonwhat/wiki/Example-3:-NormalExercise)
-- [**Example 4: MultipleChoiceExerise**](https://github.com/datacamp/pythonwhat/wiki/Example-4:-MultipleChoiceExercise)
+## 1
+Suppose the exercise asks the student to calculate the sum of all single-digit numbers and to assign this result to `s`. This result should also be printed to the console.
+
+The solution chunk for this exercise could look as follows:
+
+
+    *** =solution
+    ```{python}
+    # Calculate the sum of all single digit numbers and assign the result to 's'
+    s = sum(range(10))
+
+    # Print the result to the shell
+    print(s)
+    ```
+
+The following SCT can be written for this exercise:
+
+    *** =sct
+    ```{python}
+    test_function("sum")
+    test_object("s")
+    test_function("print")
+    success_msg("Great job!")
+    ```
+
+- `test_function()` tests whether the student has called the function `sum()` and `print()` with the correct arguments. `pythonwhat` parses the entire student's submission to see whether the functions were called in a similar fashion. The actual value of the arguments is checked. There are many arguments you can specify for `test_function()`; check the in-package documentation.
+- `test_object()` here tests whether the resulting object `s` is defined by the student, and whether its value corresponds to the value `s` in the solution environment.
+- Finally, `success_msg()` specifies the success message that has to be displayed in case the student solved the exercise correctly.
+
+This SCT will correctly grade the student's code and generates some basic feedback. However, in a lot of cases you want to show the student some custom, tailored feedback. In this case you can use some extra built-in arguments for the helper functions:
+
+    ```{python}
+    test_function("sum", 
+                  not_called_msg = "Don't forget to call `sum()` to calculate what's instructed!",
+                  incorrect_msg = "Pass the correct argument to `sum()` in order to calculate what's asked for. Use `range()` here.")
+
+    msg = "Don't forget to assign the correct value you calculated with `sum()` to `s`."
+    test_object("s", 
+                undefined_msg = msg,
+                incorrect_msg = msg)
+
+    msg = "Print out the resulting object, `s`!"
+    test_function("print",
+                  not_called_msg = msg,
+                  incorrect_msg = msg)
+    success_msg("Great job!")
+    ```
+
+Defining custom feedback will make your SCTs longer and they may be error prone (typos, etc.), but generally they will create a personalised feeling for the end user, the student. The standard generated feedback will also guide your student's to the correct answer, but the feedback will be computer generated and this may reflect on the user's experience. Whatever approach you choose, is up to you! 
+
+## 2
+
+Suppose you want the student to do some very basic operations using the `*` and the `**` operator. You could just ask the student to do some calculations and assign the result to a variable, `result` for example, and check that variable using `test_object()`. However this won't allow you to give the student very tailored feedback. Suppose you want to check if the student uses `**` and tell him/her if he/she doesn't! `test_object()` won't allow you to check this kind of specifics as it only checks resulting objects in the end environment. Luckily, you can use another helper function: `test_operator()`. 
+
+You want your student to calculate the future value of 100 dollar after 6 years. The interest rate is given as 6% and you are using compound interest. This means the result has to be `100 * 1.06 ** 6`, so the solution code would be.
+    
+    ```{python}
+    # Calculate the future value of 100 dollar: result
+    result = 100 * 1.06 ** 6
+    
+    # Print out the result
+    print(result)
+    ```
+
+The SCT might look something like this,
+
+    ```{python}
+    test_operator(index = 1)
+
+    msg = "Assign the result of your first operation to `result`."
+    test_object("result", 
+                undefined_msg = msg,
+                incorrect_msg = msg)
+
+    test_function("print")
+    success_msg("Great!")
+    ```
+
+You already know the helper functions `test_object()` and `test_function()` from the previous example, so I won't go into detail about them here. There's one important new helper function here, `test_operator(index = 1)`. This function will extract the first operator group from the solution environment (`100 * 1.06 ** 6`) and compare this with the first operator group in the student environment. It will compare three things:
+
+- Did the student define enough operations
+- Does the student use the same operators as the solution
+- Is the result of the operation for the student the same as the one in the solution
+
+`test_operator()` takes some additional arguments for further customisation and tailored feedback messages. For example, you can use it as follows to just check whether the student used the `**` operator in his/her first operation and give custom feedback:
+
+    ```{python}
+    test_operator(index = 1, used = ["**"], do_eval = False,
+                  incorrect_op_msg = "A little tip: you should use `**` to do this calculation.")
+
+    test_object("result", 
+                undefined_msg = "Assign the result of your first operation to `result`.",
+                incorrect_msg = "You didn't calculate `result` correctly.")
+
+    test_function("print")
+    success_msg("Great!")
+    ```
+ 
+This SCT will be more forgiving, but the result is still checked with `test_object()` so the student will still have to calculate the correct value. This time, however, it is not checked by `test_operator()` because `do_eval = False`. `used = ["**"]` is used to tell the system to only check on the `**` operator for the first operation group. For more information on all arguments of `test_operator()`, check its documentation.
+
+## 3
+
+In some exercises, you want your students to code a for loop and you want to check whether it behaves correctly. So what to do now? Luckily, there's a helper function for that as well. Suppose you want the student to implement an algorithm that calculates fibonacci's row (until `n = 20`) using a simple for loop. The solution could look like this:
+
+    ```{python}
+    # Initialise the row
+    fib = [0, 1]
+
+    # Update the row correctly each loop
+    for n in range(2, 20):
+        fib.append(fib[n-2] + fib[n-1])
+    ```
+
+The SCT could look like this:
+    
+    ```{python}
+    msg = "You have to iterate over `range(2, 20)`"
+    test_for_loop(index = 1,
+                  for_iter = lambda msg=msg: test_function("range", 
+                                                          not_called_msg = msg, 
+                                                          incorrect_msg = msg))
+
+    def test_for_body():
+        msg = "Make sure your row, `fib`, updates correctly"
+        test_object_after_expression("fib",
+                                     extra_env = { "fib": [0, 1, 1, 2] },
+                                     context_vals = [4],
+                                     undefined_msg = msg,
+                                     incorrect_msg = msg)
+    test_for_loop(index = 1,
+                  body = test_for_body)
+    ```
+
+This SCT consists of two parts: 
+
+- The first `test_for_loop()` tests if the loop with index 1 loops over the correct range. It uses:
+
+  - `index = 1`: we want to test the first `for` loop
+  - `for_iter = ...`: represents the test(s) that have to be run on the sequence part of the loop. In this case a `lambda` function which holds one `test_function()` is passed. The sequence part of the first loop of the student's code is extracted, and compared with the same part in the solution code (`range(2,20)`) with a `test_function("range", ...)`.
+
+- The second `test_for_loop` tests if the loop with index 1 updates `fib` correctly. It uses:
+
+  - `index = 1`: we want to test the first `for` loop
+  - `body = ...`: represents the test(s) that have to be run on the body of the loop. In this case a defined function, `test_for_body`, is passed. 
+If you have a look at the definition of this function, you see that it runs a `test_object_after_expression()` function. This function will test an object after the active expression is run in the student and solution environment. In this case it will check if `fib` is updated the same in the student and solution environment after one loop through the body of the `for`. Two important arguments for `test_object_after_expression()` are:
+     
+     - `extra_env = { "fib": [0, 1, 1, 2] }`: when running the body of the for loop, the environments will be updated with this extra environment. In this case this means that before the body is ran, `fib` will be initialised to `[0, 1, 1, 2]`. 
+     - `context_vals = [4]`: this argument contains the values of the loop's variable. In the solution code, for example, there will be one: `n`. This means that `n` will be initialised to `4` in the solution environment when the body of the for loop is run. We could name `n` anything we want in the student environment, as long as the functionality remains the same.
+
+You may have noticed that the helper functions that are used within `test_for_loop()` contain feedback messages as well. When they are used within a `test_for_loop()`, these messages will automatically be extended with "in the ___ of the `for` loop on line ___.". To avoid this extension, you could set the option `expand_message = False` in `test_for_loop()`.
+
+# 4
+
+Multiple choice exercises are straightforward to test. Use `test_mc()` to provide tailored feedback for both incorrect as correct submission. Below is the code for a multiple choice exercise example, with an SCT that uses `test_mc()`:
+
+    --- type:MultipleChoiceExercise xp:50 skills:1
+    ## Multiple Choice Exercise Title
+    
+    Who is the author of the Python programming language?
+    
+    *** =instructions
+    - Roy Co
+    - Ronald McDonald
+    - Guido van Rossum
+    
+    *** =hint
+    Use wikipedia!
+    
+    *** =sct
+    ```{python}
+    test_mc(correct = 3, 
+            msgs = ["That's someone who makes soups.",
+                    "That's a clown who likes burgers.",
+                    "Correct!"])
+    ```
+
+The first argument of `test_mc()`, `correct`, should be the number of the correct answer in the list. The `msgs` argument should be a list of strings with a length equal to the number of possible options. It is encouraged to provide feedback messages that are informative and tailored to the content. Make sure to correctly order the feedback message such that it corresponds to the possible answers that are listed in the instructions tab. Notice here that you have to specify the success message together with the feedback message in case of an incorrect option.
 
 # About this wiki
 This documentation lists the current functionality available in `pythonwhat`, together with examples. Different use cases and subtleties are pointed out. For details concerning all functions, refer to the documentation. After reading through this documentation, writing SCTs yourself for DataCamp hopefully becomes a painless experience. If this is not the case and you think improvements to `pythonwhat` and this documentation are possible, [please let us know](mailto:content-engineering@datacamp.com)!
