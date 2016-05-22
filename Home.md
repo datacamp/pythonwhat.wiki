@@ -304,17 +304,17 @@ Say you want the student to program something like this,
 You'll need to use `test_if_else()` as follows,
 
     *** =sct
-    def test_on_test_part():
+    def sct_on_condition_test():
       test_expression_result({a: 4})
       test_expression_result({a: 5})
       test_expression_result({a: 6})
 
     test_if_else(index = 1,
-                 test = test_on_test_part,
+                 test = sct_on_condition_test,
                  body = lambda: test_function("print")
                  orelse = lambda: test_function("print"))
 
-Note that for the SCT on the condition test, `a < 5` in the solution, you pass a custom defined function to the `test` argument of the `test_if_else()` function. In this custom defined function, you see that we wrote 3 helper functions: `test_expression_result(env)`. Since the defined function, `test_on_test_part()` is passed to the `test` argument in `test_if_else`, these 3 `test_expression_result()` functions in its definition are executed on the condition test part of the `if` statement: `a < 5`. The function `test_expression_result()` will check whether executing expression in this condition test, `a < 5`, with inputs `{a: 4}`, `{a: 5}` and `{a: 6}` will have the same result in the student code as it has in the solution code. In this case, `a < 5` with `{a: 4}` results in `4 < 5` so the result will be `True` in the solution code. If the condition test is not `a < 5` in the student code, but `a < 3`, the result with `{a: 4}` will be `4 < 3` in the student code, and this will result in `False`. This means the SCT would fail and the system knows the condition test of the first `if` statement is not equivalent in the student and solution code.
+In `test_if_else`, you pass a custom defined function, `sct_on_condition_test` to the `test` argument. This part of the SCT is used to test the condition test of that `if` statement`, `a < 5` in the solution. In this custom defined function, `sct_on_condition_test()` you see that we wrote 3 helper functions: `test_expression_result({a: ...})`. Since this custom defined function is passed to the `test` argument in `test_if_else`, these 3 `test_expression_result()` functions in its definition are executed on the condition test part of the `if` statement: `a < 5` in the solution. The function `test_expression_result()` will check whether executing expression in this condition test, `a < 5`, with inputs `{a: 4}`, `{a: 5}` and `{a: 6}` will have the same result in the student code as it has in the solution code. In this case, `a < 5` with `{a: 4}` results in `4 < 5` so the result will be `True` in the solution code. If the condition test is not `a < 5` in the student code, but `a < 3`, the result with `{a: 4}` will be `4 < 3` in the student code, and this will result in `False`. This means the SCT would fail and the system knows the condition test of the first `if` statement is not equivalent in the student and solution code.
 
 If we only have to check one helper SCT function on a part of the if statement, we can use a lambda function instead of a custom defined function (this is less verbose). For example, on the `body` and `else` parts of the `if` statement we only check whether the `print()` function is used with the correct argument each time.
 
