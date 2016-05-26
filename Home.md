@@ -509,7 +509,7 @@ You could test the function like this,
     # This will test the body of the function definition, and see if the function sum() is used.
     # Note that the generated feedback will be preceded by: 'In your definition of `to_decimal()`, ...'
     # So if the last test doesn't pass, this feedback will be generated:
-    "     In your definition of `to_decimal()`, you should use the `sum()` function.
+    #     In your definition of `to_decimal()`, you should use the `sum()` function.
     ```
 
 Pitfall: you have to watch out when using `test_function()` in a body test, you should never test arguments
