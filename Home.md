@@ -451,7 +451,8 @@ Say you want a student to write a very basic function to set numbers in a base f
         number_str = str(number)
         number_range = range(len(number_str))
         multipliers = [base ** ((len(number_str) - 1) - i) for i in number_range]
-        return sum([int(number_str[i]) * multipliers[i] for i in number_range])
+        decimal = sum([int(number_str[i]) * multipliers[i] for i in number_range])
+        return decimal
     ```
 
 You could test the function like this,
