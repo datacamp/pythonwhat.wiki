@@ -550,7 +550,7 @@ in the global scope. This is something which would require architectural changes
                   undefined_msg=None,
                   context_vals_len_msg=None,
                   context_vals_msg=None,
-                  expand_message=True):
+                  expand_message=True)
 
 In Python, we can use something called context managers. They're formed using the `with` statement. Code using this statement generally looks like this:
 
@@ -586,6 +586,55 @@ In this case we want to test a two things: we want them to open up the correct c
     )
 
 A little explanation with the arguments `context_tests` and `body`: these arguments both except nested SCTs, which will be tested on the specific parts of the `with` statement. `context_tests` expects a list of lambda functions, or custom defined functions, the index in this list of functions represents the context against which the SCTs in the functions will be tested. The first lambda/custom function in `context_tests` will be tested against the first context. The second against the second context. If only one function is given in `context_tests`, only the first context will be tested. The `body` argument requires one lambda/custom function to be passed, this contains the SCTs that are run against the `with` statement's body.
+
+## `test_or()`
+
+    def test_or(*tests)
+
+This function simply tests whether one of the SCTs passes. You should pass your SCTs within lambda expressions or custom defined functions (like you do for functions like `test_for_loop`, or `test_function_definition`).
+
+TODO: example
+
+## `test_correct()`
+
+    def test_correct(check, diagnose)
+
+This function is a wrapper around `test_or()`. It is very useful to check whether the SCTs in `check` pass, if they don't pass, the SCTs in `diagnose` are ran, they can be used to give some more specific feedback. `test_correct(diagnose, check)` is equivalent with:
+
+    def diagnose_and_check()
+        diagnose()
+        check()
+
+    test_or(diagnose_and_check, check)
+
+Not that in each case, `test_correct()` HAS to pass `check`. 
+
+Suppose you have the solution:
+
+    *** =solution
+    import pandas as pd
+
+    data = pd.read_csv('data.csv')
+
+You want the SCTs to pass when the user somehow manages to obtain the correct value in `data`. If he doesn't, only then we want to give some specific feedback on how he should use `pandas.read_csv()`.
+
+    *** =sct
+    test_correct(lambda: test_object('data'), lambda: test_function('pandas.read_csv'))
+
+Note that with this SCT, the user doesn't HAVE to use `pandas.read_csv()`, if he manages to get the correct dataframe into `data` some other way.
+
+## `test_data_frame()`
+
+    def test_data_frame(name,
+                        columns=None,
+                        undefined_msg=None,
+                        not_data_frame_msg=None,
+                        undefined_cols_msg=None,
+                        incorrect_msg=None)
+
+Test a pandas DataFrame. This methods makes it possible to test the columns of a DataFrame object independently. Only the contents will be tested. Customisable error messages are possible for when there is no object in the scope with name `name`, for when that object is no pandas DataFrame, when there are columns you want to test for which are not defined and when some columns contain bad values. `columns` contains a list of column names, and defaults to `None`. If it's `None`, all columns that are found in the solution environment will be tested.
+
+TODO: example
 
 # About this wiki
 This documentation lists the current functionality available in `pythonwhat`, together with examples. Different use cases and subtleties are pointed out. For details concerning all functions, refer to the documentation. After reading through this documentation, writing SCTs yourself for DataCamp hopefully becomes a painless experience. If this is not the case and you think improvements to `pythonwhat` and this documentation are possible, [please let us know](mailto:content-engineering@datacamp.com)!
