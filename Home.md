@@ -44,7 +44,7 @@ in your SCT, `pythonwhat` will look for the function calls of `pow` in both stud
 
 # Overview
 
-This wiki goes over every test function that `pythonwhat` features, explaining all arguments and covering different use cases. They will give you an idea of how, why and when to use them:
+This wiki goes over every test function that `pythonwhat` features, explaining all arguments and covering different use cases. They will give you an idea of how, why and when to use them.
 
 - Multiple choice exercises: [`test_mc()`](https://github.com/datacamp/pythonwhat/wiki#test_mc)
 - What student typed: [`test_student_typed()`](https://github.com/datacamp/pythonwhat/wiki#test_student_typed)
