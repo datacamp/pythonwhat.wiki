@@ -4,13 +4,13 @@
 
 `pythonwhat` is heavily inspired on [`testwhat`](https://github.com/datacamp/testwhat), an R package with functions to create SCTs for interactive exercises on DataCamp.
 
-# How does it work
+Writing SCTs, for which `pythonwhat` is built, is only one part of creating DataCamp exercises. For general documentation on creating Python courses on DataCamp, visit the [Teach Documentation](www.datacamp.com/teach/documentation).
 
-When a student starts an exercise on DataCamp, a Python session is started and the `pre_exercise_code` (PEC) is run. This is code that initializes the local environment such that students can start coding the essence of the topics treated instead of worrying about loading in data and packages.
+# How does it work?
 
-This PEC is also executed in a separate solution environment. The solution code, that the course author has coded, is also run in this environment.
+When a student starts an exercise on DataCamp, a Python session is started and the `pre_exercise_code` (PEC) is run. This code, that the author specifies, initializes the Python workspace with data, loads relevant packages etc, such that students can start coding the essence of the topics treated. Next, a separate solution environment is created, in which the same PEC and actual solution code, also coded by the author, is executed.
 
-When a student submits an answer, the submission is executed and the output is shown in the IPython Shell. Next, the correctness of the submission is checked. There are several resources that `pythonwhat` uses to determine the submission:
+When a student submits an answer, his or her submission is executed and the output is shown in the IPython Shell. Next, the correctness of the submission is checked and meaningful feedback is generated. There are several resources that `pythonwhat` uses to accomplish this:
 
 - The student submission as text, to e.g. figure out which functions have been called.
 - The solution code as text, to e.g. figure out whether the student called a particular function in the same way as it is called in the solution.
@@ -18,9 +18,11 @@ When a student submits an answer, the submission is executed and the output is s
 - The solution environment, to e.g. figure out whether an object that the student created corresponds to the object that was created by the solutoin.
 - The output that's generated when executing the student code, to e.g. figure out if the student printed out something.
 
-These resources are hold in a `State` object inside `pythonwhat` and are initialized each time the student hits Submit Answer (through the `test_exercise()` function). In your Python SCTs, you can use a variety of `pythonwhat` functions to test these resources in different ways. Examples of these functions are `test_object()`, `test_function()` and `test_output_contains()`. 
+These resources are held in a `State` object inside `pythonwhat` and are initialized each time the student hits Submit Answer (through the `test_exercise()` function). 
 
-If one of these test functions fails, the appropriate feedback (automatically generated, or specified by the author) will be generated and presented to the student in the learning interface. If no test function fails, a success message is presented to the student (this success message can be specified with the `success_msg()` function).
+`pythonwhat` features a variety of functions to test these resources in different ways. Examples of these functions are `test_object()`, `test_function()` and `test_output_contains()`. Basically, your SCT is a Python script with calls of these test functions, that are executed one after the other.
+
+If, during execution of the SCT, a test functions notices a mistake, the appropriate feedback (automatically generated, or specified by the author) will be generated and presented to the student. If all test functions pass, a success message is presented to the student (this success message can be specified with the `success_msg()` function).
 
 The fact that `pythonwhat` can use the solution code and the environment it produces, makes writing SCTs easy, powerful and less error-prone. 
 
@@ -40,13 +42,9 @@ test_function("pow")
 
 in your SCT, `pythonwhat` will look for the function calls of `pow` in both student and solution code, extract their arguments and parameter values and compare them, generating meaningful feedback messages along the way.
 
-# How to use it?
+# Overview
 
-Tons of SCT examples are available in the [source files of the introduction to Python course](http://www.github.com/datacamp/courses-intro-to-python). In the `chapterX.md` files there, you can see the SCTs that have been written for several exercises.
-
-This wiki explains every test function that `pythonwhat` features, explaining all arguments and covering different use cases. They will give you an idea of why and when to use them. 
-
-Contents (click the function for more details)
+This wiki goes over every test function that `pythonwhat` features, explaining all arguments and covering different use cases. They will give you an idea of how, why and when to use them:
 
 - Multiple choice exercises: [`test_mc()`](https://github.com/datacamp/pythonwhat/wiki#test_mc)
 - What student typed: [`test_student_typed()`](https://github.com/datacamp/pythonwhat/wiki#test_student_typed)
@@ -60,6 +58,8 @@ Contents (click the function for more details)
 - Context managers, the with statement: [`test_with()`](https://github.com/datacamp/pythonwhat/wiki#test_with)
 
 These functions are also all documented inside the `pythonwhat` source code itself. Follow the steps in the README of this repository to generate a PDF version of the documentation.
+
+For more full examples of SCTs for Python exercises on DataCamp, check out the [source files of the introduction to Python course](http://www.github.com/datacamp/courses-intro-to-python). In the `chapterX.md` files there, you can can see the SCTs that have been written for several exercises (in the `*** =sct` chunks).
 
 ## `test_mc()`
 
