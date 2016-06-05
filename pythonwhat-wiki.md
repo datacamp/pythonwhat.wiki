@@ -1,3 +1,5 @@
+# pythonwhat?
+
 `pythonwhat` is a Python package that can help you write submission correctness tests (or SCTs) for interactive Python exercises on DataCamp. It allows you to easily compare parts in the solution code with parts that the student submits. Most functions in `pythonwhat` will allow you to define feedback for specific errors which the student has made, or will automatically generate a meaningful feedback message. A complete SCT for an interactive Python exercise should consist of a group of `pythonwhat` functions that will lead the student toward a correct submission with tailored feedback messages.
 
 `pythonwhat` is heavily inspired on [`testwhat`](https://github.com/datacamp/testwhat), an R package with functions to create SCTs for interactive exercises on DataCamp.
