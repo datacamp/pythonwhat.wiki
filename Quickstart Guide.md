@@ -1,0 +1,6 @@
+To start teaching on DataCamp, you should go to https://www.datacamp.com/teach. With the [Getting Started documentation there](https://www.datacamp.com/teach/documentation#tab_getting_started) you'll be up and running in no time.
+
+Basically, you have to log in to DataCamp, link your account to GitHub, and then create a new GitHub repository. The DataCamp Teach application uses GitHub to host your course files; whenever you make a change to the course files in the GitHub repository, the corresponding DataCamp course is updated for you.
+
+If you've used DataCamp Teach to set up a template Python course for you, you'll find a file called `chapter1.md` in the GitHub repository that has been created for you. It's in these chapter files that exercises for the first chapter are coded up. There's the exercise header, that tells the type, xp and skills of the exercises, but also exercise contents, instructions, a hint and code blocks such as the pre exercise code, sample and solution code, and finally, the SCT, short for Submission Correctness tests. To learn more about these different components of a DataCamp exercise, visit the [Code Exercises Article](https://www.datacamp.com/teach/documentation#tab_code_exercises) of the DataCamp Teach documentation. Here, we'll focus just on the SCT.
+
