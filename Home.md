@@ -50,6 +50,7 @@ To get started, make sure to check out the [Quickstart Guide](https://www.github
 - Value of object in ending scope: [`test_object()`](https://github.com/datacamp/pythonwhat/wiki/test_object)
 - Usage of function: [`test_function()`](https://github.com/datacamp/pythonwhat/wiki/test_function)
 - Usage of operators: [`test_operator()`](https://github.com/datacamp/pythonwhat/wiki/test_operator)
+- Package imports: [`test_import()`](https://github.com/datacamp/pythonwhat/wiki/test_import)
 
 **Logic-inducing functions**
 
@@ -65,8 +66,7 @@ To get started, make sure to check out the [Quickstart Guide](https://www.github
 - Context managers, the with statement: [`test_with()`](https://github.com/datacamp/pythonwhat/wiki/test_with)
 - Test user-defined fucntions: [`test_function_definition()`](https://github.com/datacamp/pythonwhat/wiki/test_function_definition)
 
-
-These functions are also all documented inside the `pythonwhat` source code itself. The documentation there goes into the tiny details of all functions' implementations. Follow the steps in the README of this repository to generate a PDF version of the documentation.
+All these functions are also documented inside the `pythonwhat` source code itself. The documentation there goes into the tiny details of all functions' implementations. Follow the steps in the README of this repository to generate a PDF version of the documentation.
 
 For more full examples of SCTs for Python exercises on DataCamp, check out the [source files of the introduction to Python course](http://www.github.com/datacamp/courses-intro-to-python). In the chapter files there, you can can see the SCTs that have been written for several exercises.
 
