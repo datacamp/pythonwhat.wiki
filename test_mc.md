@@ -14,7 +14,7 @@ Multiple choice exercises are straightforward to test. Use `test_mc()` to provid
     - Guido van Rossum
     
     *** =hint
-    Use wikipedia!
+    Just google it!
     
     *** =sct
     ```{python}
@@ -24,4 +24,4 @@ Multiple choice exercises are straightforward to test. Use `test_mc()` to provid
                     "Correct! Head over to the next exercise!"])
     ```
 
-The first argument of `test_mc()`, `correct`, should be the number of the correct answer in this list. Here, the correct answer is Guide van Rossum, corresponding to 3. The `msgs` argument should be a list of strings with a length equal to the number of options. We encourage you to provide feedback messages that are informative and tailored to the (incorrect) option that people selected. Make sure to correctly order the feedback message such that it corresponds to the possible answers that are listed in the instructions tab. Notice that there's no need for `success_msg()` in multiple choice exercises, as you have to specify the success message inside `test_mc()`, along with the feedback for incorrect options.
+The first argument of `test_mc()`, `correct`, should be the number of the correct answer in this list. Here, the correct answer is Guido van Rossum, corresponding to 3. The `msgs` argument should be a list of strings with a length equal to the number of options. We encourage you to provide feedback messages that are informative and tailored to the (incorrect) option that people selected. Make sure to correctly order the feedback message such that it corresponds to the possible answers that are listed in the instructions tab. Notice that there's no need for `success_msg()` in multiple choice exercises, as you have to specify the success message inside `test_mc()`, along with the feedback for incorrect options.

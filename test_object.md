@@ -9,7 +9,7 @@
 
 You can use `pythonwhat` to test the value of an object after the student's code has been executed. For this, we use `test_object()`.
 
-As explained on the [wiki homepage](https://github.com/datacamp/pythonwhat/wiki), both the student's submission as well as the solution code are executed, in separate scopes. `test_object()` looks at these environments and checks if the specified object is available in the student environment. Next, it checks whether the object in the student and solution environment correspond. In case of a failure along the way, `test_object()` will generate a meaningful feedback message, that you can override.
+As explained on the [wiki home](https://github.com/datacamp/pythonwhat/wiki), both the student's submission as well as the solution code are executed, in separate scopes. `test_object()` looks at these environments and checks if the specified object is available in the student environment. Next, it checks whether the object in the student and solution environment correspond. In case of a failure along the way, `test_object()` will generate a meaningful feedback message, that you can override.
 
 Suppose we have the following solution:
 
@@ -33,7 +33,7 @@ This SCT will test if the variable `x` has the same ending value in the student 
 - `x = 12 + 3`
 - `x = 3; x += 12`
 
-How the object `x` came about in the student's submission, does not matter: only the end result, the acutal content of `x`, matters.
+How the object `x` came about in the student's submission, does not matter: only the end result, the actual content of `x`, matters.
 
 `do_eval=True` by default; if you set it to to `False`, only the existence of an object `x` will be checked; its contents will not be compared to the object `x` that's in the solution code. 
 
@@ -52,7 +52,7 @@ To test this dictionary, you can use:
     test_object("d", eq_condition="equal")
     ```
 
-Here, `eq_condition="equal"`, the default. It means that the dictionary the student creates, should contains both the same values and the same keys. If however, you decide to use the following sct:
+Here, `eq_condition="equal"`, the default. It means that the dictionary the student creates, should contains both the same values and the same keys. If however, you decide to use the following SCT:
 
     *** =sct
     ```{python}
