@@ -63,7 +63,7 @@ With `do_eval`, you can control whether or not to actually check the values that
     success_msg("Great job!")
     ```
 
-## Multiple function calls
+### Multiple function calls
 
 `index`, which is 1 by default, becomes important when there are several calls of the same function. Suppose that your exercise requires the student to call the `round()` function twice: once on `pi` and once on `e`, euler's number. A possible solution could be the following:
 
