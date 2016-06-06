@@ -36,7 +36,7 @@ You can learn about `test_object()` and `test_function()` in the other articles,
 - Does the student use the same operators as the solution?
 - Is the result of the operation for the student the same as the one in the solution?
 
-`test_operator()` takes some additional arguments for further customisation and tailored feedback messages. For example, you can use it as follows to just check whether the student used the `**` operator in his/her first operation and give custom feedback:
+`test_operator()` takes some additional arguments for further customization and tailored feedback messages. For example, you can use it as follows to just check whether the student used the `**` operator in his/her first operation and give custom feedback:
 
     *** =sct
     ```{python}

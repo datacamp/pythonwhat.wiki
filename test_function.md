@@ -95,3 +95,12 @@ This means that all of the following student submissions would be accepted:
   - `round(2.71828, 3); round(123.456); round(3.14159, 3)`
 
 Of course, you can also specify all other arguments to customize your test, such as `do_eval`, `args`, `not_called_msg` and `incorrect_msg`.
+
+### Function calls in packages
+
+If you're testing whether function calls of particular packages are used correctly, you should always refer to these functions with their 'full name'. Suppose you want to test whether the function `show` of `matplotlib.pyplot` was used correctly, you should use
+
+    *** =sct
+    ```{python}
+    test_function("matplotlib.pyplot.show")
+    ```
