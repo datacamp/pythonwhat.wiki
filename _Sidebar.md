@@ -24,7 +24,6 @@
 
 [**test_or**](https://www.github.com/datacamp/pythonwhat/wiki/test_or)
 
-
 ***
 
 [**test_if_else**](https://www.github.com/datacamp/pythonwhat/wiki/test_if_else)

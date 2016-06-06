@@ -42,7 +42,7 @@ in your SCT, `pythonwhat` will look for the function calls of `pow` in both stud
 
 To get started, make sure to check out the [Quickstart Guide](https://www.github.com/datacamp/pythonwhat/wiki/Quickstart_Guide]. This wiki also goes over every test function that `pythonwhat` features, explaining all arguments and covering different use cases. They will give you an idea of how, why and when to use them.
 
-## Basic functions
+**Basic functions**
 
 - Multiple choice exercises: [`test_mc()`](https://github.com/datacamp/pythonwhat/wiki/test_mc)
 - What student typed: [`test_student_typed()`](https://github.com/datacamp/pythonwhat/wiki/test_student_typed)
@@ -51,12 +51,12 @@ To get started, make sure to check out the [Quickstart Guide](https://www.github
 - Usage of function: [`test_function()`](https://github.com/datacamp/pythonwhat/wiki/test_function)
 - Usage of operators: [`test_operator()`](https://github.com/datacamp/pythonwhat/wiki/test_operator)
 
-## Logic-inducing functions
+**Logic-inducing functions**
 
 - "Test one, go deeper if failure": [**test_correct**](https://www.github.com/datacamp/pythonwhat/wiki/test_correct)
 - "One of the tests should pass": [**test_or**](https://www.github.com/datacamp/pythonwhat/wiki/test_or)
 
-## Advanced functions
+**Advanced functions**
 
 - Value of data frame in ending scope: [`test_data_frame()`](https://github.com/datacamp/pythonwhat/wiki/test_data_frame)
 - If ... else ... constructs: [`test_if_else()`](https://github.com/datacamp/pythonwhat/wiki/test_if_else)
