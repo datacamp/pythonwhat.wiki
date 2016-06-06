@@ -3,9 +3,9 @@
                        pattern=True,
                        not_typed_msg=None)
 
-Sometimes we want to test the things that the student typed. We do this by using `test_student_typed()`. This test will compare the given text with the text in the student's code and see if we have a match. You can use regular expressions or not, that's completely up to you.
+There are cases where you want to test the things that the student typed. `test_student_typed()` will look through the student's submission to find a match with the string specified in `text`. With `pattern`, you can declare whether or not to use regular expressions.
 
-Here's an example of an exercise with `test_student_typed()`, suppose the solution looks like this:
+Suppose the solution of an exercise looks like this:
 
     *** =solution
     ```{python}
@@ -24,7 +24,7 @@ The following SCT tests whether the student typed `"sum(range("`:
     success_msg("Great job!")
     ```
 
-Notice that we set `pattern` to `False`, this will cause `test_student_typed()` to search for the pure string, no patterns are used. This SCT is not that robust though, it won't accept something like `sum(  range(10) )`. This is why we should always use [regular expressions](https://docs.python.org/3.5/library/re.html) in `test_student_typed`. For example:
+Notice that we set `pattern` to `False`, this will cause `test_student_typed()` to search for the pure string, no patterns are used. This SCT is not that robust though, it won't accept something like `sum(  range(10) )`. This is why we should almost always use [regular expressions](https://docs.python.org/3.5/library/re.html) in `test_student_typed`. For example:
 
     *** =sct
     ```{python}
@@ -32,6 +32,6 @@ Notice that we set `pattern` to `False`, this will cause `test_student_typed()` 
     success_msg("Great job!")
     ```
 
-We also used `not_typed_msg` here, which will control the feedback given to the student when `test_student_typed()` doesn't pass. Note that `success_msg()` is used here, this is the message that is shown when the SCT has passed.
+We also used `not_typed_msg` here, which will control the feedback given to the student when `test_student_typed()` doesn't pass. Note that also `success_msg()` is used here, this is the message that is shown when the SCT has passed.
 
-Defining custom feedback will make your SCTs longer and they may be error prone (typos, etc.), but generally they will create a personalised feeling for the end user, the student. The standard generated feedback will also guide your student's to the correct answer, but the feedback will be computer generated and this may reflect on the user's experience. Whatever approach you choose, is up to you! 
+In general, **you should avoid using `test_student_typed()`**, as they impose severe restrictions on how a student can solve an exercise. Often, there are different ways to solve an exercise. Unless you have a very advanced regular expression, `test_student_typed()` will not be able to accept all these different approaches. For the example above, `test_function()` would be more appropriate.

@@ -18,7 +18,11 @@ When a student submits an answer, his or her submission is executed and the outp
 - The solution environment, to e.g. figure out whether an object that the student created corresponds to the object that was created by the solutoin.
 - The output that's generated when executing the student code, to e.g. figure out if the student printed out something.
 
-If, during execution of the SCT, a test function notices a mistake, the appropriate feedback (automatically generated, or specified in the SCT) will be generated and presented to the student. If all test functions pass, a success message is presented to the student (this success message can be specified with the `success_msg()` function).
+If, during execution of the SCT, a test function notices a mistake, an appropriate feedback will be generated and presented to the student. It is always possible to override these feedback messages with your own messages. Defining custom feedback will make your SCTs longer and they may be error prone (typos, etc.), but generally they will create a personalised feeling for the end user, being the student.
+
+If all test functions pass, a success message is presented to the student. `pytonwhat` has some messages in store from which it can choose randomly, but you can override this with the `success_msg()` function.
+
+# Why does it work like this?
 
 The fact that `pythonwhat` can use the solution code and the environment it produces, makes writing SCTs easy, powerful and less error-prone. 
 
