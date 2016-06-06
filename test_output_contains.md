@@ -3,7 +3,7 @@
                          pattern=True,
                          no_output_msg=None)
 
-We can test the output of the student contains by using `test_output_contains()`. This test will compare the given text with the text in the student's output and see if we have a match. You can use regular expressions or not, that's completely up to you.
+We can test the output of the student contains with `test_output_contains()`. This function will compare the given text with the text in the student's output and see if we have a match. You can use regular expressions or not, that's completely up to you.
 
 Here's an example of an exercise with `test_student_typed()`, suppose the solution looks like this:
 
