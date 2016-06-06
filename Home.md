@@ -40,7 +40,9 @@ in your SCT, `pythonwhat` will look for the function calls of `pow` in both stud
 
 # Overview
 
-This wiki goes over every test function that `pythonwhat` features, explaining all arguments and covering different use cases. They will give you an idea of how, why and when to use them.
+To get started, make sure to check out the [Quickstart Guide](https://www.github.com/datacamp/pythonwhat/wiki/Quickstart_Guide]. This wiki also goes over every test function that `pythonwhat` features, explaining all arguments and covering different use cases. They will give you an idea of how, why and when to use them.
+
+## Basic functions
 
 - Multiple choice exercises: [`test_mc()`](https://github.com/datacamp/pythonwhat/wiki/test_mc)
 - What student typed: [`test_student_typed()`](https://github.com/datacamp/pythonwhat/wiki/test_student_typed)
@@ -48,10 +50,21 @@ This wiki goes over every test function that `pythonwhat` features, explaining a
 - Value of object in ending scope: [`test_object()`](https://github.com/datacamp/pythonwhat/wiki/test_object)
 - Usage of function: [`test_function()`](https://github.com/datacamp/pythonwhat/wiki/test_function)
 - Usage of operators: [`test_operator()`](https://github.com/datacamp/pythonwhat/wiki/test_operator)
+
+## Logic-inducing functions
+
+- "Test one, go deeper if failure": [**test_correct**](https://www.github.com/datacamp/pythonwhat/wiki/test_correct)
+- "One of the tests should pass": [**test_or**](https://www.github.com/datacamp/pythonwhat/wiki/test_or)
+
+## Advanced functions
+
+- Value of data frame in ending scope: [`test_data_frame()`](https://github.com/datacamp/pythonwhat/wiki/test_data_frame)
 - If ... else ... constructs: [`test_if_else()`](https://github.com/datacamp/pythonwhat/wiki/test_if_else)
 - For loops: [`test_for_loop()`](https://github.com/datacamp/pythonwhat/wiki/test_for_loop)
 - While loops: [`test_while_loop()`](https://github.com/datacamp/pythonwhat/wiki/test_while_loop)
 - Context managers, the with statement: [`test_with()`](https://github.com/datacamp/pythonwhat/wiki/test_with)
+- Test user-defined fucntions: [`test_function_definition()`](https://github.com/datacamp/pythonwhat/wiki/test_function_definition)
+
 
 These functions are also all documented inside the `pythonwhat` source code itself. The documentation there goes into the tiny details of all functions' implementations. Follow the steps in the README of this repository to generate a PDF version of the documentation.
 

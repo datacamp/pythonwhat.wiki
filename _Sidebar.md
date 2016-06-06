@@ -4,6 +4,8 @@
 
 ***
 
+[**test_mc**](https://www.github.com/datacamp/pythonwhat/wiki/test_mc)
+
 [**test_student_typed**](https://www.github.com/datacamp/pythonwhat/wiki/test_student_typed)
 
 [**test_output_contains**](https://www.github.com/datacamp/pythonwhat/wiki/test_output_contains)
@@ -12,7 +14,16 @@
 
 [**test_function**](https://www.github.com/datacamp/pythonwhat/wiki/test_function)
 
+[**test_operator**](https://www.github.com/datacamp/pythonwhat/wiki/test_operator)
+
 [**test_data_frame**](https://www.github.com/datacamp/pythonwhat/wiki/test_data_frame)
+
+***
+
+[**test_correct**](https://www.github.com/datacamp/pythonwhat/wiki/test_correct)
+
+[**test_or**](https://www.github.com/datacamp/pythonwhat/wiki/test_or)
+
 
 ***
 
@@ -25,13 +36,5 @@
 [**test_with**](https://www.github.com/datacamp/pythonwhat/wiki/test_with)
 
 [**test_function_definition**](https://www.github.com/datacamp/pythonwhat/test_function_definition)
-
-
-***
-
-[**test_correct**](https://www.github.com/datacamp/pythonwhat/wiki/test_correct)
-
-[**test_or**](https://www.github.com/datacamp/pythonwhat/wiki/test_or)
-
 
 
