@@ -16,7 +16,7 @@
 
 [**test_operator**](https://www.github.com/datacamp/pythonwhat/wiki/test_operator)
 
-[**test_data_frame**](https://www.github.com/datacamp/pythonwhat/wiki/test_data_frame)
+[**test_import**](https://www.github.com/datacamp/pythonwhat/wiki/test_import)
 
 ***
 
@@ -25,6 +25,8 @@
 [**test_or**](https://www.github.com/datacamp/pythonwhat/wiki/test_or)
 
 ***
+
+[**test_data_frame**](https://www.github.com/datacamp/pythonwhat/wiki/test_data_frame)
 
 [**test_if_else**](https://www.github.com/datacamp/pythonwhat/wiki/test_if_else)
 
