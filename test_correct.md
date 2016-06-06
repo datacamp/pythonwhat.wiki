@@ -5,7 +5,7 @@ A wrapper function around `test_or()`, `test_correct()` allows you to add logic 
 
 To accomplish this, the lambda function in `check` is executed silently, so that failure will not generate the SCT to stop and generate a feedback message. If the execution passes, all is good and `test_correct()` is abandoned. If it fails, `diagnose` is executed, not silently. If the `diagnose` part fails, the feedback message that is generated is presented to the student. If it passes, the `check` part is executed again, this time not silently, to make sure that a `test_correct()` that contains a failing `check` part leads to a failing SCT.
 
-**Example 1:** Say you want the student to calculate the mean of a Numpy array `arr` and store it in `res`. A possible solution could be:
+As an example, suppose you want the student to calculate the mean of a Numpy array `arr` and store it in `res`. A possible solution could be:
     
     *** =solution
     ```{python}
