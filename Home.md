@@ -48,7 +48,7 @@ To get started, make sure to check out the [Quickstart Guide](https://www.github
 
 **Basic functions**
 
-- Multiple choice exercises: [`test_mc()`](https://github.com/datacamp/pythonwhat/wiki/test_mc)
+- Multiple choice exercises: `[test_mc()`](https://github.com/datacamp/pythonwhat/wiki/test_mc)`
 - What student typed: [`test_student_typed()`](https://github.com/datacamp/pythonwhat/wiki/test_student_typed)
 - Which output is generated: [`test_output_contains()`](https://github.com/datacamp/pythonwhat/wiki/test_output_contains)
 - Value of object in ending scope: [`test_object()`](https://github.com/datacamp/pythonwhat/wiki/test_object)
