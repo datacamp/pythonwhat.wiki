@@ -29,9 +29,9 @@ To test this we simply use:
 
 This SCT will test if the variable `x` has the same ending value in the student scope as in the solution scope. All of the following student submissions would be accepted by `test_object()`:
     
-    - `x = 15`
-    - `x = 12 + 3`
-    - `x = 3; x += 12`
+- `x = 15`
+- `x = 12 + 3`
+- `x = 3; x += 12`
 
 How the object `x` came about in the student's submission, does not matter: only the end result, the acutal content of `x`, matters.
 
