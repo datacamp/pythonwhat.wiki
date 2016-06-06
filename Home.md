@@ -53,8 +53,8 @@ To get started, make sure to check out the [Quickstart Guide](https://www.github
 
 **Logic-inducing functions**
 
-- "Test one, go deeper if failure": [`test_correct`](https://www.github.com/datacamp/pythonwhat/wiki/test_correct)
-- "One of the tests should pass": [`test_or`](https://www.github.com/datacamp/pythonwhat/wiki/test_or)
+- "Test one, go deeper if failure": [`test_correct()`](https://www.github.com/datacamp/pythonwhat/wiki/test_correct)
+- "One of the tests should pass": [`test_or()`](https://www.github.com/datacamp/pythonwhat/wiki/test_or)
 
 **Advanced functions**
 
