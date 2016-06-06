@@ -60,5 +60,7 @@ In both `test_object()` and `test_output_contains()`, the feedback messages in c
 
 		test_object('x', incorrect_msg = "Are you sure assigned 5 to `x`? You can do this with `x = 5`.")
 
-Notice that you can use Markdown syntax inside the strings here. Now, if students for example submitted `x = 4` instead of `x = 5`, they will get the author-specified message. The same holds for `test_output_contains()`: you can use the `incorrect_msg` argument to specify a custom message. For more information on all the different arguments you can set in the different `pythonwhat` functions, have a look at the articles in this wiki, describing them in detail.
+Notice that you can use Markdown syntax inside the strings here. Now, if students for example submitted `x = 4` instead of `x = 5`, they will get the author-specified message. The same holds for `test_output_contains()`: you can use the `no_output_msg` argument to specify a custom message. For more information on all the different arguments you can set in the different `pythonwhat` functions, have a look at the articles in this wiki, describing them in detail.
+
+
 
