@@ -14,8 +14,8 @@ When a student submits an answer, his or her submission is executed and the outp
 
 - The student submission as text, to e.g. figure out which functions have been called.
 - The solution code as text, to e.g. figure out whether the student called a particular function in the same way as it is called in the solution.
-- The student environment, to e.g. figure out whether a certain object was created.
-- The solution environment, to e.g. figure out whether an object that the student created corresponds to the object that was created by the solutoin.
+- The student environment (a.k.a student scope), to e.g. figure out whether a certain object was created.
+- The solution environment (a.k.a. solution scope), to e.g. figure out whether an object that the student created corresponds to the object that was created by the solutoin.
 - The output that's generated when executing the student code, to e.g. figure out if the student printed out something.
 
 If, during execution of the SCT, a test function notices a mistake, an appropriate feedback will be generated and presented to the student. It is always possible to override these feedback messages with your own messages. Defining custom feedback will make your SCTs longer and they may be error prone (typos, etc.), but they typically give the exercise a more natural and personalized feel.
