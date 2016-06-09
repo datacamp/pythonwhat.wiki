@@ -1,14 +1,4 @@
-<ul style="list-style-type:none;">
-	<li style="list-style-type:none;">
-		<strong>Home</strong>
-	</li>
-	<li style="list-style-type:none;">
-		<strong>Getting Started</strong>
-	</li>
-</ul>
-
-[**Home**](https://github.com/datacamp/pythonwhat/wiki)
-
+[**Home**](https://github.com/datacamp/pythonwhat/wiki)<br style="display:block; margin:5px">
 [**Quickstart Guide**](https://github.com/datacamp/pythonwhat/wiki/Quickstart_Guide)
 
 ***
