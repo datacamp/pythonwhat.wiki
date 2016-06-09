@@ -22,26 +22,6 @@ If, during execution of the SCT, a test function notices a mistake, an appropria
 
 If all test functions pass, a success message is presented to the student. `pytonwhat` has some messages in store from which it can choose randomly, but you can override this with the `success_msg()` function.
 
-# Why does it work like this?
-
-The fact that `pythonwhat` can use the solution code and the environment it produces, makes writing SCTs easy, powerful and less error-prone. 
-
-Example 1: Instead of testing whether an object `x` equals 3, you can simply use 
-
-```python
-test_object("x")
-```
-
-in your SCT. `pythonwhat` will automatically compare the value of `x` in the student environment with `x` in the solution environment. 
-
-Example 2: Suppose you want to test whether the function `pow()` was called correctly. If you use
-
-```python
-test_function("pow")
-```
-
-in your SCT, `pythonwhat` will look for the function calls of `pow` in both student and solution code, extract their arguments and parameter values and compare them, generating meaningful feedback messages along the way.
-
 # Overview
 
 To get started, make sure to check out the [Quickstart Guide](https://www.github.com/datacamp/pythonwhat/wiki/Quickstart_Guide). This wiki also goes over every test function that `pythonwhat` features, explaining all arguments and covering different use cases. They will give you an idea of how, why and when to use them.
