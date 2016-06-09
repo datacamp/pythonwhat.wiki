@@ -1,6 +1,6 @@
-<p style="padding:0px">[**Home**](https://github.com/datacamp/pythonwhat/wiki)</p>
+<p style="padding:0; margin:0"><a href="https://github.com/datacamp/pythonwhat/wiki"><strong>Home</strong></a></p>
 
-<p style="padding:0px">[**Quickstart Guide**](https://github.com/datacamp/pythonwhat/wiki/Quickstart_Guide)</p>
+<p style="padding:0px"><a href="https://github.com/datacamp/pythonwhat/wiki/Quickstart_Guide"><strong>Quickstart Guide</strong></a></p>
 
 ***
 
