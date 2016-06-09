@@ -10,7 +10,9 @@
 
 `test_function()` enables you to test whether the student called a function correctly. The function first tests if the specified function is actually called by the student, and then compares the call with calls of the function in the solution code. Next, it can compare the parameters passed to these functions. Because `test_function()` also uses the student and solution scope, this can be done in a very concise way.
 
-Suppose you should call the `round()` function on pi, and the solution looks like this:
+### Example 1
+
+Suppose you want the student to call the `round()` function on pi, as follows:
 
     *** =solution
     ```{python}
@@ -45,7 +47,7 @@ By default, `test_function()` tests all arguments that are specified in the solu
 
 will only test whether the first argument's value is `3.14159`. A student submission that is `round(pi, 5)` would also pass this SCT. 
 
-`test_function()` will automatically generate some basic feedback, but you can also override these messages with `not_called_msg` and `incorrect_msg`. The former controls the message that is thrown if the student didn't call the specified function in the first place. The latter is thrown if the student did not correctly set the arguments in the function call:
+`test_function()` will automatically generate meaningful feedback, but you can also override these messages with `not_called_msg` and `incorrect_msg`. The former controls the message that is thrown if the student didn't call the specified function in the first place. The latter is thrown if the student did not correctly set the arguments in the function call:
 
     *** =sct
     ```{python}
@@ -63,9 +65,9 @@ With `do_eval`, you can control whether or not to actually check the values that
     success_msg("Great job!")
     ```
 
-### Multiple function calls
+### Example 2: Multiple function calls
 
-`index`, which is 1 by default, becomes important when there are several calls of the same function. Suppose that your exercise requires the student to call the `round()` function twice: once on `pi` and once on `e`, euler's number. A possible solution could be the following:
+`index`, which is 1 by default, becomes important when there are several calls of the same function. Suppose that your exercise requires the student to call the `round()` function twice: once on `pi` and once on `e`, Euler's number. A possible solution could be the following:
 
     *** =solution
     ```{python}
@@ -82,7 +84,7 @@ To test both these function calls, you'll need the following SCT:
     ```{python}
     test_function("round", index=1)
     test_function("round", index=2)
-    success_msg("Two in row, great!")
+    success_msg("Two in a row, great!")
     ```
 
 The first `test_function()` call, where `index=1`, checks the solution code for the first function call of `round()`, finds it - `round(3.14159, 3)` - and then goes to look through the student code to find a function call of `round()` that matches the arguments. It is perfectly possible that there are 5 function calls of `round()` in the student's submission, and that only the fourth call matches the requirements for `test_function()`. As soon as a function call is found in the student code that passes all tests, `pythonwhat` heads over to the second `test_function()` call, where `index=2`. The same thing happens: the second call of `round()` is found from the solution code, and a match is sought for in the student code. This time, however, the function call that was matched before is now 'blacklisted'; it is not possible that the same function call in the student code causes both `test_function()` calls to pass. 

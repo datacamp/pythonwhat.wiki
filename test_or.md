@@ -16,6 +16,7 @@ To test this in a robust way, you could use `test_output_contains()` with a suit
 		test_or(lambda: test_output_contains('4'),
 		        lambda: test_output_contains('5'),
 		        lambda: test_output_contains('6'))
+		success_msg("Nice job!")
 		```
 
-You can consider `test_or()` a logic-inducing function. The different calls to `pythonwhat` functions that are in your SCT are actually all tests that _have_ to pass, they are `AND` tests. With `test_or()` you can add chunks of `OR` tests in there.
+You can consider `test_or()` a logic-inducing function. The different calls to `pythonwhat` functions that are in your SCT are actually all tests that _have_ to pass: they are `AND` tests. With `test_or()` you can add chunks of `OR` tests in there.
