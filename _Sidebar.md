@@ -1,8 +1,8 @@
 <ul style="list-style-type:none;">
-	<li>
+	<li style="list-style-type:none;">
 		<strong>Home</strong>
 	</li>
-	<li>
+	<li style="list-style-type:none;">
 		<strong>Getting Started</strong>
 	</li>
 </ul>
