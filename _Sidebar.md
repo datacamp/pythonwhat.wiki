@@ -1,3 +1,12 @@
+<ul class="wiki-pages" data-filterable-for="wiki-pages-filter" data-filterable-type="substring">
+  <li>
+    <strong><a href="/datacamp/pythonwhat/wiki" class="wiki-page-link">Home</a></strong>
+  </li>
+  <li>
+    <strong><a href="/datacamp/pythonwhat/wiki/Quickstart-Guide" class="wiki-page-link">Quickstart Guide</a></strong>
+  </li>
+</ul>
+
 [**Home**](https://github.com/datacamp/pythonwhat/wiki)
 
 [**Quickstart Guide**](https://github.com/datacamp/pythonwhat/wiki/Quickstart_Guide)
