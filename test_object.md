@@ -5,18 +5,18 @@
                 undefined_msg=None,
                 incorrect_msg=None)
 
-`test_object()` enables you to test whether a student created and correctly defined an object. 
+`test_object()` enables you to test whether a student correctly defined an object.
 
-You can use `pythonwhat` to test the value of an object after the student's code has been executed. For this, we use `test_object()`.
+As explained on the [wiki home](https://github.com/datacamp/pythonwhat/wiki), both the student's submission as well as the solution code are executed, in separate environments. `test_object()` looks at these environments and checks if the object specified in `name` is available in the student environment. Next, it checks whether the object in the student and solution environment correspond. In case of a failure along the way, `test_object()` will generate a meaningful feedback message that you can override.
 
-As explained on the [wiki home](https://github.com/datacamp/pythonwhat/wiki), both the student's submission as well as the solution code are executed, in separate scopes. `test_object()` looks at these environments and checks if the specified object is available in the student environment. Next, it checks whether the object in the student and solution environment correspond. In case of a failure along the way, `test_object()` will generate a meaningful feedback message, that you can override.
+### Example 1
 
 Suppose we have the following solution:
 
     *** =solution
     ```{python}
     # Create a variable x, equal to 3 * 5
-    x = 15
+    x = 3 * 15
     ```
 
 To test this we simply use:
@@ -27,7 +27,7 @@ To test this we simply use:
     success_msg("Great job!")
     ```
 
-This SCT will test if the variable `x` has the same ending value in the student scope as in the solution scope. All of the following student submissions would be accepted by `test_object()`:
+This SCT will test if the variable `x` is defined, and has the same ending value in the student environment as in the solution environment. All of the following student submissions would be accepted by `test_object()`:
     
 - `x = 15`
 - `x = 12 + 3`
@@ -35,7 +35,9 @@ This SCT will test if the variable `x` has the same ending value in the student 
 
 How the object `x` came about in the student's submission, does not matter: only the end result, the actual content of `x`, matters.
 
-`do_eval=True` by default; if you set it to to `False`, only the existence of an object `x` will be checked; its contents will not be compared to the object `x` that's in the solution code. 
+`do_eval=True` by default; if you set it to `False`, only the existence of an object `x` will be checked; its contents will not be compared to the object `x` that's in the solution environment. 
+
+### Example 2
 
 The argument `eq_condition` becomes important when working with data structures that can contain names. Suppose we have the following solution:
 
@@ -61,4 +63,4 @@ Here, `eq_condition="equal"`, the default. It means that the dictionary the stud
 
 you only check on the values in the dictionary, not the keys (or names). In this option, submitting `d = {"b": 2}` will also be accepted.
 
-Finally, like with every SCT function, you can return custom feedback using `undefined_msg` and `incorrect_msg`. The former controls the message in case the object was not defined, the latter controls the message if the object was defined but not correct when comparing to the same object in the solution scope.
+Finally, like with every SCT function, you can return custom feedback using `undefined_msg` and `incorrect_msg`. The former controls the message in case the object was not defined, the latter controls the message if the object was defined but not correct when comparing to the same object in the solution environment.
