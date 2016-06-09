@@ -1,9 +1,7 @@
-[**Home**](https://github.com/datacamp/pythonwhat/wiki)<br style="display:block; margin:5px">
-[**Quickstart Guide**](https://github.com/datacamp/pythonwhat/wiki/Quickstart_Guide)
-
-***
-
-[**test_mc**](https://github.com/datacamp/pythonwhat/wiki/test_mc)
+[**Home**](https://github.com/datacamp/pythonwhat/wiki)<br>
+[**Quickstart Guide**](https://github.com/datacamp/pythonwhat/wiki/Quickstart_Guide)<br>
+***<br>
+[**test_mc**](https://github.com/datacamp/pythonwhat/wiki/test_mc)<br>
 
 [**test_student_typed**](https://github.com/datacamp/pythonwhat/wiki/test_student_typed)
 
