@@ -3,7 +3,7 @@
                        pattern=True,
                        not_typed_msg=None)
 
-There are cases where you want to test the things that the student typed. `test_student_typed()` will look through the student's submission to find a match with the string specified in `text`. With `pattern`, you can declare whether or not to use regular expressions.
+`test_student_typed()` will look through the student's submission to find a match with the string specified in `text`. With `pattern`, you can declare whether or not to use regular expressions.
 
 Suppose the solution of an exercise looks like this:
 
@@ -34,4 +34,4 @@ Notice that we set `pattern` to `False`, this will cause `test_student_typed()` 
 
 We also used `not_typed_msg` here, which will control the feedback given to the student when `test_student_typed()` doesn't pass. Note that also `success_msg()` is used here, this is the message that is shown when the SCT has passed.
 
-In general, **you should avoid using `test_student_typed()`**, as they impose severe restrictions on how a student can solve an exercise. Often, there are different ways to solve an exercise. Unless you have a very advanced regular expression, `test_student_typed()` will not be able to accept all these different approaches. For the example above, `test_function()` would be more appropriate.
+In general, **you should avoid using `test_student_typed()`**, as it imposes severe restrictions on how a student can solve an exercise. Often, there are different ways to solve an exercise. Unless you have a very advanced regular expression, `test_student_typed()` will not be able to accept all these different approaches. For the example above, `test_function()` would be more appropriate.
