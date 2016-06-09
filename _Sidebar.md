@@ -1,10 +1,10 @@
-<ul class="wiki-pages" data-filterable-for="wiki-pages-filter" data-filterable-type="substring">
-  <li>
-    <strong><a href="/datacamp/pythonwhat/wiki" class="wiki-page-link">Home</a></strong>
-  </li>
-  <li>
-    <strong><a href="/datacamp/pythonwhat/wiki/Quickstart-Guide" class="wiki-page-link">Quickstart Guide</a></strong>
-  </li>
+<ul style="list-style-type:none;">
+	<li>
+		<strong>Home</strong>
+	</li>
+	<li>
+		<strong>Getting Started</strong>
+	</li>
 </ul>
 
 [**Home**](https://github.com/datacamp/pythonwhat/wiki)
@@ -46,5 +46,3 @@
 [**test_with**](https://github.com/datacamp/pythonwhat/wiki/test_with)
 
 [**test_function_definition**](https://github.com/datacamp/pythonwhat/wiki/test_function_definition)
-
-
