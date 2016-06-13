@@ -24,7 +24,7 @@ The SCT might look something like this,
 
     *** =sct
     ```{python}
-    test_operator(index = 1)
+    test_operator(index=1)
     test_object("result")
     test_function("print")
     success_msg("Great!")
@@ -40,8 +40,8 @@ You can learn about `test_object()` and `test_function()` in the other articles,
 
     *** =sct
     ```{python}
-    test_operator(index = 1, used = ["**"], do_eval = False,
-                  incorrect_op_msg = "A little tip: you should use `**` to do this calculation.")
+    test_operator(index=1, used=["**"], do_eval=False,
+                  incorrect_op_msg="A little tip: you should use `**` to do this calculation.")
     test_object("result")
     test_function("print")
     success_msg("Great!")
