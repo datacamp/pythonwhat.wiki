@@ -47,6 +47,14 @@ By default, `test_function()` tests all arguments that are specified in the solu
 
 will only test whether the first argument's value is `3.14159`. A student submission that is `round(pi, 5)` would also pass this SCT. 
 
+With `args`, you can also control whether or not to actually check the values that were passed as parameters. Say you only want to check that the function `round()` was called:
+
+    *** =sct
+    ```{python}
+    test_function("round", args=[])
+    success_msg("Great job!")
+    ```
+
 `test_function()` will automatically generate meaningful feedback, but you can also override these messages with `not_called_msg` and `incorrect_msg`. The former controls the message that is thrown if the student didn't call the specified function in the first place. The latter is thrown if the student did not correctly set the arguments in the function call:
 
     *** =sct
@@ -57,13 +65,7 @@ will only test whether the first argument's value is `3.14159`. A student submis
     success_msg("Great job!")
     ```
 
-With `do_eval`, you can control whether or not to actually check the values that were passed as parameters. Say you only want to check that the function `round()` was called with the arguments `number` and `ndigits`, but you don't care about how these arguments were specified:
 
-    *** =sct
-    ```{python}
-    test_function("round", do_eval=False)
-    success_msg("Great job!")
-    ```
 
 ### Example 2: Multiple function calls
 
