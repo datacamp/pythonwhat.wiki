@@ -6,6 +6,7 @@ If you've used DataCamp Teach to set up a template Python course for you, you'll
 
 As a basic example, suppose we have an exercise that requires the student to create a variable `x`. In your `chapter1.md` file, this exercise could look something like this (if you add this exercise to your own chapter file in your GitHub repo that's linked to DataCamp, the exercise will automatically be added to your course):
 
+
 		--- type:NormalExercise lang:python xp:100 skills:2
 		## Create a variable
 
@@ -21,12 +22,12 @@ As a basic example, suppose we have an exercise that requires the student to cre
 		- To create a variable `y` equal to 7, you'd need `y = 7`.
 
 		*** =pre_exercise_code
-		```{r}
+		```{python}
 		# no pre exercise code required
 		```
 
 		*** =sample_code
-		```{r}
+		```{python}
 		# Create x
 
 
@@ -35,7 +36,7 @@ As a basic example, suppose we have an exercise that requires the student to cre
 		```
 
 		*** =solution
-		```{r}
+		```{python}
 		# Create x
 		x = 5
 
@@ -44,7 +45,7 @@ As a basic example, suppose we have an exercise that requires the student to cre
 		```
 
 		*** =sct
-		```{r}
+		```{python}
 		test_object('x')
 		test_output_contains('5')
 		success_msg('Great job!')

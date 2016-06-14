@@ -13,14 +13,17 @@
                                  wrong_output_msg=None,
                                  expand_message=True):
 
-Sometimes you'll want the student to write his/her own function. In this case you can use `test_function_definition()`. The helper function allows you to test four things:
 
-  1. The argument names of the function (including if the correct defaults are used)
-  2. The body of the functions (does it output correctly, are the correct functions used)
-  3. The return value with a certain input
-  4. The output value with a certain input 
+In more advanced courses, you'll sometimes want students to define their own functions. With `test_function_definition()` it is possible to test such user-defined functions in a robust way. This function allows you to test four things:
 
-Say you want a student to write a very basic function to set numbers in a base from 1 up until 9 to a decimal. To not overcomplicate things you just ask them to implement the basic functionality, they don't have to catch exceptions yet. The code could look something like,
+1. The argument names of the function (including if the correct defaults are used)
+2. The body of the functions (does it output correctly, are the correct functions used)
+3. The return value with a certain input
+4. The output value with a certain input 
+
+### Example 1
+
+Say you want a student to write a very basic function to set numbers in a base from 1 up until 9 to a decimal. To not overcomplicate things you just ask them to implement the basic functionality; they don't have to catch any exceptions. A solution to the exercise can like like this:
 
     *** =solution
     ```{python}
@@ -33,7 +36,7 @@ Say you want a student to write a very basic function to set numbers in a base f
         return decimal
     ```
 
-You could test the function like this,
+You could test the function like this:
 
     *** =sct
     ```{python}

@@ -26,6 +26,7 @@ Two important parts can be distinguished: the contexts that are being opened and
 Suppose you want the student to code something as follows:
     
     *** =solution
+    ```{python}
     with open('moby_dick.txt') as moby, open('lotr.txt') as lotr:
         print("First line of Moby Dick: %r." % moby.readline())
         print("First line of The Lord of The Rings: The Two Towers: %r." % lotr.readline())
