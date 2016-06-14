@@ -8,7 +8,9 @@
                   context_vals_msg=None,
                   expand_message=True)
 
-In Python, we can use something called context managers. They're formed using the `with` statement. Code using this statement generally looks like this:
+In Python, one can build so-called context managers with the `with` statement. 
+
+Have a look at an example of such a context manager:
 
     with open('something.txt') as file1, open('something_else.csv') as file2: # the contexts
         # body of the with statement
@@ -19,16 +21,22 @@ Two important parts can be distinguished: the contexts that are being opened and
 
 `test_with()` is written to allow you to test all these parts of the `with` statement separately.
 
-Say we have a solution like this:
+### Example 1
+
+Suppose you want the student to code something as follows:
     
     *** =solution
     with open('moby_dick.txt') as moby, open('lotr.txt') as lotr:
         print("First line of Moby Dick: %r." % moby.readline())
         print("First line of The Lord of The Rings: The Two Towers: %r." % lotr.readline())
 
-In this case we want to test a two things: we want them to open up the correct context and we want them to print out the correct things. Say that in this case, we don't care how they name the contexts. The solution uses `moby` and `lotr`, but they can use any name they want. Note these names will not be tested by default, but you can change that by setting `context_vals = True`. So in the SCT, we will use `context_tests` to test the contexts, and `body` to test the body. 
+
+In this case you want to test two things: you want the student to open up the correct context and you want them to print out the correct information. Let's assume that how the context are named is not important to you. The solution uses `moby` and `lotr`, but the student can use any name he or she wants. Note these names will not be tested by default, but you can change that by setting `context_vals = True`. 
+
+In the SCT, we specify a sub-SCT for `context_tests` and for `body`. The former tests the contexts, the latter tests the body. As before, you can specify these sub-SCTs through lambda functions or a separate function definition:
 
     *** =sct
+    ```{python}
     def test_with_body():
         test_function('print', 1)
         test_function('print', 2)
@@ -38,7 +46,7 @@ In this case we want to test a two things: we want them to open up the correct c
                   lambda: test_function('open'),
                   lambda: test_function('open')
              ],
-             body = test_with_body
-    )
+             body = test_with_body)
+    ```
 
-A little explanation with the arguments `context_tests` and `body`: these arguments both except nested SCTs, which will be tested on the specific parts of the `with` statement. `context_tests` expects a list of lambda functions, or custom defined functions, the index in this list of functions represents the context against which the SCTs in the functions will be tested. The first lambda/custom function in `context_tests` will be tested against the first context. The second against the second context. If only one function is given in `context_tests`, only the first context will be tested. The `body` argument requires one lambda/custom function to be passed, this contains the SCTs that are run against the `with` statement's body.
+Different from before, htough, `context_tests` expects a list of lambda functions or customly defined functions. The index in this list of functions represents the context against which the SCTs will be tested. The first lambda/custom function in `context_tests` will be tested against the first context. The second lambda/custom function in `context_tests` will be tested against the second context. If only one function is given in `context_tests`, only the first context will be tested. The `body` argument requires one lambda/custom function to be passed, this contains the sub-SCT that is run against the `with` statements' body.
