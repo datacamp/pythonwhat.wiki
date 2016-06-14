@@ -5,7 +5,7 @@
                     orelse=None,
                     expand_message=True)
 
-Since a lot of the logic of `test_if_else()` and `test_for_loop()` can be applied to `test_while_loop()`, we will just give an example here. For more info see the wiki on `test_if_else()` and `test_for_loop()`, or the documentation of `test_while_loop()`.
+Since a lot of the logic of `test_if_else()` and `test_for_loop()` can be applied to `test_while_loop()`, this article is limited to an example. For more info see the wiki on `test_if_else()` and `test_for_loop()`, or the documentation of `test_while_loop()`.
 
     *** =solution
     ```{python}
