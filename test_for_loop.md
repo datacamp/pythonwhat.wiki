@@ -28,19 +28,19 @@ An SCT to accompany this exercise could be the following:
     def test_for_iter():
         "You have to iterate over `range(2, 20)`"
         test_function("range", 
-                      not_called_msg = msg, 
-                      incorrect_msg = msg))
+                      not_called_msg=msg, 
+                      incorrect_msg=msg)
 
     def test_for_body():
         msg = "Make sure your row, `fib`, updates correctly"
         test_object_after_expression("fib",
-                                     extra_env = { "fib": [0, 1, 1, 2] },
-                                     context_vals = [4],
-                                     undefined_msg = msg,
-                                     incorrect_msg = msg)
-    test_for_loop(index = 1,
-                  for_iter = test_for_iter.
-                  body = test_for_body)
+                                     extra_env={ "fib": [0, 1, 1, 2] },
+                                     context_vals=[4],
+                                     undefined_msg=msg,
+                                     incorrect_msg=msg)
+    test_for_loop(index=1,
+                  for_iter=test_for_iter,
+                  body=test_for_body)
     ```
 
 
