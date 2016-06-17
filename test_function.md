@@ -109,3 +109,37 @@ If you're testing whether function calls of particular packages are used correct
     ```{python}
     test_function("matplotlib.pyplot.show")
     ```
+
+### Argument equality
+
+Just like with `test_object()`, evaluated arguments are compared using the `==` operator (check out [the section about Object equality](https://github.com/datacamp/pythonwhat/wiki/test_object#object-equality)). For a lot of complex objects, the implementation of `==` causes the object instances to be compared... not their underlying meaning. For example when the solution is:
+
+    *** =solution
+    from urllib.request import urlretrieve
+    fn1 = 'https://s3.amazonaws.com/assets.datacamp.com/production/course_998/datasets/Chinook.sqlite'
+    urlretrieve(fn1, 'Chinook.sqlite')
+
+    # Import packages
+    from sqlalchemy import create_engine
+    import pandas as pd
+
+    # Create engine: engine
+    engine = create_engine('sqlite:///Chinook.sqlite')
+
+    # Execute query and store records in dataframe: df
+    df = pd.read_sql_query("SELECT * FROM Album", engine)
+
+And the SCT is:
+    
+    *** =sct
+    test_function("pandas.read_sql_query")
+
+The SCT will fail even if the student uses this exact solution code. The reason being that the `engine` object is compared in the solution and student environment. The engine object is evaluated by `create_engine('sqlite:///Chinook.sqlite')`. As you can try out yourself, `create_engine('sqlite:///Chinook.sqlite') == create_engine('sqlite:///Chinook.sqlite')` will always be `False`, even though they are semantically exactly the same. A better way of testing this code would be:
+
+    *** =sct
+    test_correct(
+        lambda: test_object("df"),
+        lambda: test_function("pandas.read_sql_query", do_eval=False)
+    )
+
+This SCT will not do exactly the same, but it will test enough in practice 99% of the time. Check out [the section about Object equality](https://github.com/datacamp/pythonwhat/wiki/test_object#object-equality) for complex objects that DO have a good equality implementation.
