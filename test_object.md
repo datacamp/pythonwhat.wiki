@@ -67,7 +67,7 @@ Finally, like with every SCT function, you can return custom feedback using `und
 
 ### Object equality
 
-When you're comparing more complex objects in Python, chances are they don't have the equality operation you desire. Python objects are compared using the `==` operator, and objects can overwrite its implementation to fit the object's needs. Internally, `test_object()` uses the `==` operation to compare objects, this means you could encounter undesirable behaviour. Sometimes `==` just compares the actual object instances, and objects which are semantically alike wont be according to `test_object()`. An example can clarify:
+When comparing more complex objects in Python, chances are they don't use the equality operation you desire. Python objects are compared using the `==` operator, and objects can overwrite its implementation to fit the object's needs. Internally, `test_object()` uses the `==` operation to compare objects, this means you could encounter undesirable behaviour. Sometimes `==` just compares the actual object instances, and objects which are semantically alike wont be according to `test_object()`. An example can clarify:
 
     *** =solution
     from urllib.request import urlretrieve
