@@ -12,6 +12,8 @@
 
 [**test_object**](https://github.com/datacamp/pythonwhat/wiki/test_object)
 
+[**test_object_accessed**](https://github.com/datacamp/pythonwhat/wiki/test_object_accessed)
+
 [**test_function**](https://github.com/datacamp/pythonwhat/wiki/test_function)
 
 [**test_operator**](https://github.com/datacamp/pythonwhat/wiki/test_operator)

@@ -32,6 +32,7 @@ To get started, make sure to check out the [Quickstart Guide](https://www.github
 - What student typed: [test_student_typed()](https://github.com/datacamp/pythonwhat/wiki/test_student_typed)
 - Which output is generated: [test_output_contains()](https://github.com/datacamp/pythonwhat/wiki/test_output_contains)
 - Value of object in ending scope: [test_object()](https://github.com/datacamp/pythonwhat/wiki/test_object)
+- Usage of objects: [test_object_accessed()](https://github.com/datacamp/pythonwhat/wiki/tets_object_accessed)
 - Usage of function: [test_function()](https://github.com/datacamp/pythonwhat/wiki/test_function)
 - Usage of operators: [test_operator()](https://github.com/datacamp/pythonwhat/wiki/test_operator)
 - Package imports: [test_import()](https://github.com/datacamp/pythonwhat/wiki/test_import)
