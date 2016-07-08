@@ -37,34 +37,6 @@ How the object `x` came about in the student's submission, does not matter: only
 
 `do_eval=True` by default; if you set it to `False`, only the existence of an object `x` will be checked; its contents will not be compared to the object `x` that's in the solution environment. 
 
-### Example 2
-
-The argument `eq_condition` becomes important when working with data structures that can contain names. Suppose we have the following solution:
-
-    *** =solution
-    ```{python}
-    # Create the dictionary d
-    d = {"a": 2}
-    ```
-
-To test this dictionary, you can use:
-
-    *** =sct
-    ```{python}
-    test_object("d", eq_condition="equal")
-    ```
-
-Here, `eq_condition="equal"`, the default. It means that the dictionary the student creates, should contains both the same values and the same keys. If however, you decide to use the following SCT:
-
-    *** =sct
-    ```{python}
-    test_object("d", eq_condition="equivalent")
-    ```
-
-you only check on the values in the dictionary, not the keys (or names). In this option, submitting `d = {"b": 2}` will also be accepted.
-
-Finally, like with every SCT function, you can return custom feedback using `undefined_msg` and `incorrect_msg`. The former controls the message in case the object was not defined, the latter controls the message if the object was defined but not correct when comparing to the same object in the solution environment.
-
 ### Object equality
 
 When comparing more complex objects in Python, chances are they don't use the equality operation you desire. Python objects are compared using the `==` operator, and objects can overwrite its implementation to fit the object's needs. Internally, `test_object()` uses the `==` operation to compare objects, this means you could encounter undesirable behaviour. Sometimes `==` just compares the actual object instances, and objects which are semantically alike wont be according to `test_object()`. An example can clarify:
