@@ -101,6 +101,18 @@ This means that all of the following student submissions would be accepted:
 
 Of course, you can also specify all other arguments to customize your test, such as `do_eval`, `args`, `not_called_msg` and `incorrect_msg`.
 
+
+### Example 3: Custom feedback
+
+By default `test_function()` checks all arguments and keywords that are specified in the solution; if you specify `incorrect_msg`, any error to one of these arguments will replaced by the same custom message. If you want to provide different custom error messages for different arguments, you can do so with multiple function calls. To, for example, provide different feedback for the first and second argument of the `round()` function:
+
+    *** =sct
+    ```{python}
+    test_function("round", args = [0], index=1, incorrect_msg = 'first arg wrong!')
+    test_function("round", args = [1], index=1, incorrect_msg = 'second arg wrong!')
+    success_msg("Well done")
+    ``` 
+
 ### Function calls in packages
 
 If you're testing whether function calls of particular packages are used correctly, you should always refer to these functions with their 'full name'. Suppose you want to test whether the function `show` of `matplotlib.pyplot` was used correctly, you should use
