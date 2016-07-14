@@ -101,8 +101,15 @@ This means that all of the following student submissions would be accepted:
 
 Of course, you can also specify all other arguments to customize your test, such as `do_eval`, `args`, `not_called_msg` and `incorrect_msg`.
 
+### Example 3: `do_eval`
 
-### Example 3: Custom feedback
+With `do_eval`, you can control how arguments are compared between student and solution code.
+
+- If `do_eval` is `True`, the evaluated version of the arguments are compared;
+- If `do_eval` is `False`, the 'string version' of the argumetns are compared;
+- If `do_eval` is `None`, the arguments are not compared; in this case, `test_function()` simply checks if you specified the arguments, without further checks.
+
+### Example 4: Custom feedback
 
 By default `test_function()` checks all arguments and keywords that are specified in the solution; if you specify `incorrect_msg`, any error to one of these arguments will replaced by the same custom message. If you want to provide different custom error messages for different arguments, you can do so with multiple function calls. To, for example, provide different feedback for the first and second argument of the `round()` function:
 
