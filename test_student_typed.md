@@ -28,7 +28,7 @@ Notice that we set `pattern` to `False`, this will cause `test_student_typed()` 
 
     *** =sct
     ```{python}
-    test_student_typed(/sum\s*\(\s*range\s*\(/, not_typed_msg="You didn't use `range()` inside `sum()`.")
+    test_student_typed("sum\s*\(\s*range\s*\(", not_typed_msg="You didn't use `range()` inside `sum()`.")
     success_msg("Great job!")
     ```
 
