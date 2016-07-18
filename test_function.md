@@ -110,7 +110,9 @@ By default `test_function()` checks all arguments and keywords that are specifie
     test_function("round", args = [0], index=1, incorrect_msg = 'first arg wrong!')
     test_function("round", args = [1], index=1, incorrect_msg = 'second arg wrong!')
     success_msg("Well done")
-    ``` 
+    ```
+
+**NOTE**: currently, `test_function()` automatically checks all arguments and keywords that you specify in corresponding function call in the solution. Therefore, if you want to give specific feedback, make sure to select a single argument or a single keyword. To check the first argument, you can best use `args = [0], keywords = []`, to test a keyword named `check`, you'll want to use `args = [], keywords = ['check']`.
 
 ### `do_eval`
 
