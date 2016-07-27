@@ -114,6 +114,35 @@ By default `test_function()` checks all arguments and keywords that are specifie
 
 **NOTE**: currently, `test_function()` automatically checks all arguments and keywords that you specify in corresponding function call in the solution. Therefore, if you want to give specific feedback, make sure to select a single argument or a single keyword. To check the first argument, you can best use `args = [0], keywords = []`, to test a keyword named `check`, you'll want to use `args = [], keywords = ['check']`.
 
+### Example 4: Methods
+
+Python also features methods, i.e. functions that are called on objects. For testing such a thing, you can also use `test_function()`. Consider the following solution code, that creates a connection to an SQLite Database with `sqlalchemy`.
+
+    *** =solution
+    ```{python}
+    from urllib.request import urlretrieve
+    from sqlalchemy import create_engine, MetaData, Table
+    engine = create_engine('sqlite:///census.sqlite')
+    metadata = MetaData()
+    connection = engine.connect()
+    from sqlalchemy import select
+    census = Table('census', metadata, autoload=True, autoload_with=engine)
+    stmt = select([census])
+
+    # execute the query and fetch the results.
+    connection.execute(stmt).fetchall()
+    ```
+
+To test the last chained method calls, you can use the following SCT. Notice from the second `test_function()` call here that you have to describe the entire chain (leaving out the arguments that are passed to `execute()`). This way, you explicitly list the order in which the methods should be called.
+
+    *** =sct
+    ```
+    test_function("connection.execute", do_eval = False)
+    test_function("connection.execute.fetchall")
+    ```
+
+**NOTE**: currently, it is not possible to easily test the arguments inside chained method calls, methods inside arguments, etc. We are working on a massive update of `pythonwhat` to easily support this very customized testing, with virtually no limit to 'how deep you want the tests to go'. More on this later!
+
 ### `do_eval`
 
 With `do_eval`, you can control how arguments are compared between student and solution code.
