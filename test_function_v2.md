@@ -10,7 +10,7 @@
                   params_not_specified_msg=None,
                   incorrect_msg=None)
 
-`test_function_v2()` is an improved version of `test_function()`, where:
+`test_function_v2()` enables you to test whether the student called a function correctly. The function first tests if the specified function is actually called by the student, and then compares the call with calls of the function in the solution code. Next, it can compare the arguments passed to these functions. Because `test_function_v2()` also uses the student and solution scope, this can be done in a very concise way. `test_function_v2()` is an improved version of [`test_function()`](https://github.com/datacamp/pythonwhat/wiki/test_function), where:
 
 - there is resilience against different ways of calling a function (arguments vs keywords),
 - you have to be specific about which parameters you want to check,
@@ -90,7 +90,38 @@ Below is an example of an SCT that specified all feedback messages. This is not 
 
 ### Example 2: Multiple function calls
 
-See `test_function()` for more information; behavior is exactly the same, with the exception that you have to explicitly specify which `params` you want to check and test.
+`index`, which is 1 by default, becomes important when there are several calls of the same function. Suppose that your exercise requires the student to call the `round()` function twice: once on `pi` and once on `e`, Euler's number. A possible solution could be the following:
+
+    *** =solution
+    ```{python}
+    # Call round on pi
+    round(3.14159, 3)
+
+    # Call round on e
+    round(2.71828, 3)
+    ```
+
+To test both these function calls, you'll need the following SCT:
+
+    *** =sct
+    ```{python}
+    test_function("round", params=["number","ndigits"], index=1)
+    test_function("round", params=["number","ndigits"], index=2)
+    success_msg("Two in a row, great!")
+    ```
+
+The first `test_function()` call, where `index=1`, checks the solution code for the first function call of `round()`, finds it - `round(3.14159, 3)` - and then goes to look through the student code to find a function call of `round()` that matches the arguments. It is perfectly possible that there are 5 function calls of `round()` in the student's submission, and that only the fourth call matches the requirements for `test_function()`. As soon as a function call is found in the student code that passes all tests, `pythonwhat` heads over to the second `test_function()` call, where `index=2`. The same thing happens: the second call of `round()` is found from the solution code, and a match is sought for in the student code. This time, however, the function call that was matched before is now 'blacklisted'; it is not possible that the same function call in the student code causes both `test_function()` calls to pass. 
+
+This means that all of the following student submissions would be accepted:
+
+  - `round(3.14159, 3); round(2.71828, 3)`
+  - `round(2.71828, 3); round(3.14159, 3)`
+  - `round(number=3.14159, ndigts=3); round(number=2.71828, 3)`
+  - `round(number=2.71828, 3); round(number=3.14159, 3)`
+  - `round(3.14159, 3); round(123.456); round(2.71828, 3)`
+  - `round(2.71828, 3); round(123.456); round(3.14159, 3)`
+
+Of course, you can also specify all other arguments to customize your test to perfection, such as custom messages and `do_eval` (example 3).
 
 ### Example 3: `do_eval`
 
