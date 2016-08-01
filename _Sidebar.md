@@ -32,6 +32,8 @@
 
 [**test_data_frame**](https://github.com/datacamp/pythonwhat/wiki/test_data_frame)
 
+[**test_dictionary**](https://github.com/datacamp/pythonwhat/wiki/test_dictionary)
+
 [**test_if_else**](https://github.com/datacamp/pythonwhat/wiki/test_if_else)
 
 [**test_for_loop**](https://github.com/datacamp/pythonwhat/wiki/test_for_loop)

@@ -46,6 +46,7 @@ To get started, make sure to check out the [Quickstart Guide](https://www.github
 **Advanced functions**
 
 - Value of data frame in ending scope: [test_data_frame()](https://github.com/datacamp/pythonwhat/wiki/test_data_frame)
+- Value of dictionary in ending scope: [test_dictionary()](https://github.com/datacamp/pythonwhat/wiki/test_dictionary)
 - If ... else ... constructs: [test_if_else()](https://github.com/datacamp/pythonwhat/wiki/test_if_else)
 - For loops: [test_for_loop()](https://github.com/datacamp/pythonwhat/wiki/test_for_loop)
 - While loops: [test_while_loop()](https://github.com/datacamp/pythonwhat/wiki/test_while_loop)
