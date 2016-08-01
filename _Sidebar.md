@@ -16,6 +16,8 @@
 
 [**test_function**](https://github.com/datacamp/pythonwhat/wiki/test_function)
 
+[**test_fucntion_v2**](https://github.com/datacamp/pythonwhat/wiki/test_function_v2)
+
 [**test_operator**](https://github.com/datacamp/pythonwhat/wiki/test_operator)
 
 [**test_import**](https://github.com/datacamp/pythonwhat/wiki/test_import)

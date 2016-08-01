@@ -34,6 +34,7 @@ To get started, make sure to check out the [Quickstart Guide](https://www.github
 - Value of object in ending scope: [test_object()](https://github.com/datacamp/pythonwhat/wiki/test_object)
 - Usage of objects: [test_object_accessed()](https://github.com/datacamp/pythonwhat/wiki/tets_object_accessed)
 - Usage of function: [test_function()](https://github.com/datacamp/pythonwhat/wiki/test_function)
+- Usage of function, v2 (improved): [test_function_v2()](https://github.com/datacamp/pythonwhat/wiki/test_function_v2)
 - Usage of operators: [test_operator()](https://github.com/datacamp/pythonwhat/wiki/test_operator)
 - Package imports: [test_import()](https://github.com/datacamp/pythonwhat/wiki/test_import)
 
