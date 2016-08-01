@@ -39,12 +39,12 @@ The following SCT tests whether the `round()` function is used correctly:
     success_msg("Great job!")
     ```
 
-`test_function()` tests whether the student has called the function `round()` and checks whether the values of the arguments are the same as in the solution. So in this case, it tests wether `round()` is used and the `number` and `ndigits` parameters, that `round()` expects, are specified correctly, i.e. equal to `3.14159` and `3` respectively. `test_function()` figures out the values of these arguments from the solution code and the solution scope that corresponds with it. The above SCT would accept all of the following student submissions:
+`test_function()` tests whether the student has called the function `round()` and checks whether the values of the arguments are the same as in the solution. So in this case, it tests whether `round()` is used and the `number` and `ndigits` parameters, that `round()` expects, are specified correctly, i.e. equal to `3.14159` and `3` respectively. `test_function()` figures out the values of these arguments from the solution code and the solution scope that corresponds with it. The above SCT would accept all of the following student submissions:
 
 - `round(3.14159, 3)`
 - `round(number=3.14159, 3)`
-- `round(number=3.14159, ndigts=3)`
-- `round(ndigts=3, number=3.14159)`
+- `round(number=3.14159, ndigits=3)`
+- `round(ndigits=3, number=3.14159)`
 - `pi=3.14159; dig=3; round(pi, dig)`
 - `pi=3.14159; dig=3; round(number=pi, dig)`
 - `int_part = 3; dec_part = 0.14159; round(int_part + dec_part, 3)`
@@ -125,7 +125,7 @@ Of course, you can also specify all other arguments to customize your test to pe
 
 ### Example 3: `do_eval`
 
-With `do_eval`, you can control how parameter specifications are compared between student and solution code. There are two ways to specify `do_eval`: you can specify a single value, that will be used for comparing all `params` that you specified. However, you can also specify a list of values, with the same lenght as `params`; the way in which parameter specifications are compared becomes parameter specific. In both cases, there are three valid values:
+With `do_eval`, you can control how parameter specifications are compared between student and solution code. There are two ways to specify `do_eval`: you can specify a single value, that will be used for comparing all `params` that you specified. However, you can also specify a list of values, with the same length as `params`; the way in which parameter specifications are compared becomes parameter specific. In both cases, there are three valid values:
 
 - `True`, where the evaluated version of the student and solution arguments is compared.
 - `False`, where the 'string version' of the arguments is compared;
