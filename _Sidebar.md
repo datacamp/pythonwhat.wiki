@@ -43,3 +43,5 @@
 [**test_with**](https://github.com/datacamp/pythonwhat/wiki/test_with)
 
 [**test_function_definition**](https://github.com/datacamp/pythonwhat/wiki/test_function_definition)
+
+[**test_lambda_function**](https://github.com/datacamp/pythonwhat/wiki/test_lambda_function)

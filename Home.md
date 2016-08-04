@@ -52,6 +52,7 @@ To get started, make sure to check out the [Quickstart Guide](https://www.github
 - While loops: [test_while_loop()](https://github.com/datacamp/pythonwhat/wiki/test_while_loop)
 - Context managers, the with statement: [test_with()](https://github.com/datacamp/pythonwhat/wiki/test_with)
 - Test user-defined functions: [test_function_definition()](https://github.com/datacamp/pythonwhat/wiki/test_function_definition)
+- Test lambda function definitions: [test_lambda_function()](https://github.com/datacamp/pythonwhat/wiki/test_lambda_function)
 
 All these functions are also documented inside the `pythonwhat` source code itself. The documentation there goes into the tiny details of all functions' implementations. Follow the steps in the README of this repository to generate a PDF version of the documentation.
 
