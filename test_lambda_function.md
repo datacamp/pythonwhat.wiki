@@ -1,17 +1,17 @@
 
 	def test_lambda_function(index,
-                         arg_names=True,
-                         arg_defaults=True,
-                         body=None,
-                         results=None,
-                         errors=None,
-                         not_called_msg=None,
-                         nb_args_msg=None,
-                         arg_names_msg=None,
-                         arg_defaults_msg=None,
-                         wrong_result_msg=None,
-                         no_error_msg=None,
-                         expand_message=True)
+                             arg_names=True,
+                             arg_defaults=True,
+                             body=None,
+                             results=None,
+                             errors=None,
+                             not_called_msg=None,
+                             nb_args_msg=None,
+                             arg_names_msg=None,
+                             arg_defaults_msg=None,
+                             wrong_result_msg=None,
+                             no_error_msg=None,
+                             expand_message=True)
 
 With `test_function_definition()`, you can only test user-defined functions that have a name. There is an important class of functions in Python that go by the name of lambda functions. These functions are anonymous, so they don't necessarily require a name. To be able to test user-coded lambda functions, the `test_lambda_function()` is available. If you're familiar with `test_function_definition()`, you'll notice some similarities. However, instead of the `name`, you now have to pass the `index`; this means you have to specify the lambda function definition to test by number (test the first, second, third ...). Also, because we don't necessarily have an object represents a lambda function (because it can be anonymous), some tricky things are required to correctly specify the arguments `errors` and `results`; the example will give more details.
 
