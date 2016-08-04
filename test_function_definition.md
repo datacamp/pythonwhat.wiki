@@ -5,12 +5,15 @@
                                  body=None,
                                  results=None,
                                  outputs=None,
+                                 errors=None,
                                  not_called_msg=None,
                                  nb_args_msg=None,
                                  arg_names_msg=None,
                                  arg_defaults_msg=None,
                                  wrong_result_msg=None,
                                  wrong_output_msg=None,
+                                 no_error_msg=None,
+                                 wrong_error_msg=None,
                                  expand_message=True):
 
 
@@ -98,3 +101,48 @@ Pitfall: you have to watch out when using `test_function()` in a body test, you 
 that are only defined within the scope of the function (e.g. function parameters). This is the reason why
 we used `args = []` in the last test, because the argument used in `sum()` can not be calculated to verify
 in the global scope. This is something which would require architectural changes in the `pythonwhat` package.
+
+
+### Example 2: User-defined errors
+
+In some cases, you'll want the student to code resilience against incorrect inputs or behavior. To test this, you can use the `errors`, `no_error_msg` and `wrong_error_msg` arguments. The first is similar to `results`, and specifies the input arguments as a list of tuples or a list of lists, that have to generate an error. With `no_error_msg` you can control the message that is presented if running one of these argument sets does not generate an error, while it should. With `wrong_error_msg`, you control the message that is presented if the type of the error (or exception) that is thrown does not correspond to the type that is thrown when the function is called in the solution environment.
+
+Suppose you want the student to code up a function `inc`, that increments a number if it's positive. If it's not, you want the function to raise a `ValueError`. A solution could look like this:
+
+    *** solution
+    ```{python}
+    def inc(num):
+        if num < 0:
+            raise ValueError('num is negative')
+        return(num + 1)
+    ```
+
+To test this, we can use the following SCT (we're only focussing on the `errors` part here; of course you can extend the `test_function_definition()` call with more checks on arguments, `results`, body, etc.):
+
+    *** =sct
+    ```{python}
+    test_function_definition("inc", errors = [[-1]])
+    ```
+
+If the student submits the following code:
+
+```
+def inc(num):
+    return(num + 1)
+```
+
+the SCT will see it's incorrect and throw the message: _Calling `inc(-1)` doesn't result in an error, but it should!_
+
+If the student submits the following code:
+
+```
+def inc(num):
+    if num < 0:
+        raise NameError('num is negative')
+    return(num + 1)
+```
+
+the SCT will see it's incorrect and throw the message: _Calling `inc(-1)` should result in a `ValueError`, instead got a `NameError`._
+
+Currently, there isn't a way to test the actual message you pass with errors you raise.
+
