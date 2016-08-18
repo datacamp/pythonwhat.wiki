@@ -2,6 +2,8 @@
 
 [**Quickstart Guide**](https://github.com/datacamp/pythonwhat/wiki/Quickstart_Guide)
 
+[**Processes**](https://github.com/datacamp/pythonwhat/wiki/Processes)
+
 ***
 
 [**test_mc**](https://github.com/datacamp/pythonwhat/wiki/test_mc)
