@@ -8,14 +8,14 @@ Writing SCTs, for which `pythonwhat` is built, is only one part of creating Data
 
 # How does it work?
 
-When a student starts an exercise on DataCamp, a Python session is started and the `pre_exercise_code` (PEC) is run. This code, that the author specifies, initializes the Python workspace with data, loads relevant packages etc, such that students can start coding the essence of the topics treated. Next, a separate solution environment is created, in which the same PEC and actual solution code, also coded by the author, is executed.
+When a student starts an exercise on DataCamp, a Python session is started and the `pre_exercise_code` (PEC) is run. This code, that the author specifies, initializes the Python workspace with data, loads relevant packages etc, such that students can start coding the essence of the topics treated. Next, a separate solution process is created, in which the same PEC and actual solution code, also coded by the author, is executed.
 
 When a student submits an answer, his or her submission is executed and the output is shown in the IPython Shell. Then, the correctness of the submission is checked by executing the Submission Correctness Test, or SCT. Basically, your SCT is a Python script with calls to `pythonwhat` test functions. `pythonwhat` features a variety of functions to test a user's submission in different ways; examples are `test_object()`, `test_function()` and `test_output_contains()`. To do this properly, `pythonwhat` uses several resources:
 
 - The student submission as text, to e.g. figure out which functions have been called.
 - The solution code as text, to e.g. figure out whether the student called a particular function in the same way as it is called in the solution.
-- The student environment (a.k.a student scope), to e.g. figure out whether a certain object was created.
-- The solution environment (a.k.a. solution scope), to e.g. figure out whether an object that the student created corresponds to the object that was created by the solution.
+- The student process, where the student code is executed, to e.g. figure out whether a certain object was created.
+- The solution process, where the solution code is executed, to e.g. figure out whether an object that the student created corresponds to the object that was created by the solution.
 - The output that's generated when executing the student code, to e.g. figure out if the student printed out something.
 
 If, during execution of the SCT, a test function notices a mistake, an appropriate feedback will be generated and presented to the student. It is always possible to override these feedback messages with your own messages. Defining custom feedback will make your SCTs longer and they may be error prone (typos, etc.), but they typically give the exercise a more natural and personalized feel.
@@ -24,14 +24,18 @@ If all test functions pass, a success message is presented to the student. `pyto
 
 # Overview
 
-To get started, make sure to check out the [Quickstart Guide](https://www.github.com/datacamp/pythonwhat/wiki/Quickstart_Guide). This wiki also goes over every test function that `pythonwhat` features, explaining all arguments and covering different use cases. They will give you an idea of how, why and when to use them.
+To get started, make sure to check out the [Quickstart Guide](https://www.github.com/datacamp/pythonwhat/wiki/Quickstart_Guide).
+
+To robustly test the equality of objects, and results of evaluations, it has to fetch the information from the respective processes, i.e. the student and solution processes. By default, this is done through a process of 'dilling' and 'undilling', but it's also possible to define your own converters to customize the way objects and results are compared. For more background on this, check out the [Processes article](https://github.com/datacamp/pythonwhat/wiki/Processes).
+
+The remainder of the wiki goes over every test function that `pythonwhat` features, explaining all arguments and covering different use cases. They will give you an idea of how, why and when to use them.
 
 **Basic functions**
 
 - Multiple choice exercises: [test_mc()](https://github.com/datacamp/pythonwhat/wiki/test_mc)
 - What student typed: [test_student_typed()](https://github.com/datacamp/pythonwhat/wiki/test_student_typed)
 - Which output is generated: [test_output_contains()](https://github.com/datacamp/pythonwhat/wiki/test_output_contains)
-- Value of object in ending scope: [test_object()](https://github.com/datacamp/pythonwhat/wiki/test_object)
+- Value of object: [test_object()](https://github.com/datacamp/pythonwhat/wiki/test_object)
 - Usage of objects: [test_object_accessed()](https://github.com/datacamp/pythonwhat/wiki/tets_object_accessed)
 - Usage of function: [test_function()](https://github.com/datacamp/pythonwhat/wiki/test_function)
 - Usage of function, v2 (improved): [test_function_v2()](https://github.com/datacamp/pythonwhat/wiki/test_function_v2)
@@ -45,8 +49,8 @@ To get started, make sure to check out the [Quickstart Guide](https://www.github
 
 **Advanced functions**
 
-- Value of data frame in ending scope: [test_data_frame()](https://github.com/datacamp/pythonwhat/wiki/test_data_frame)
-- Value of dictionary in ending scope: [test_dictionary()](https://github.com/datacamp/pythonwhat/wiki/test_dictionary)
+- Value of data frame: [test_data_frame()](https://github.com/datacamp/pythonwhat/wiki/test_data_frame)
+- Value of dictionary: [test_dictionary()](https://github.com/datacamp/pythonwhat/wiki/test_dictionary)
 - If ... else ... constructs: [test_if_else()](https://github.com/datacamp/pythonwhat/wiki/test_if_else)
 - For loops: [test_for_loop()](https://github.com/datacamp/pythonwhat/wiki/test_for_loop)
 - While loops: [test_while_loop()](https://github.com/datacamp/pythonwhat/wiki/test_while_loop)

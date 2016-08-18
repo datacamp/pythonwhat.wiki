@@ -7,15 +7,15 @@
                       incorrect_op_msg=None,
                       incorrect_result_msg=None)
 
-Suppose you want the student to do some very basic operations using the `*` and the `**` operator. You could just ask the student to do some calculations and assign the result to a variable, `result` for example, and check that variable using `test_object()`. However this won't allow you to give the student very tailored feedback. Suppose you want to check if the student uses `**` and tell him/her if he/she doesn't! `test_object()` won't allow you to check this kind of specifics as it only checks resulting objects in the end environment. Luckily, you can use another helper function, `test_operator()`.
+Suppose you want the student to do some very basic operations using the `*` and the `**` operator. You could just ask the student to do some calculations and assign the result to a variable, `result` for example, and check that variable using `test_object()`. However this won't allow you to give the student very tailored feedback. Suppose you want to check if the student uses `**` and tell him/her if he/she doesn't! `test_object()` won't allow you to check this kind of specifics as it only checks resulting objects in both processes. Luckily, you can use another helper function, `test_operator()`.
 
 Say you want the student to calculate the future value of \$100 after 6 years. The interest rate 6% and you are using compound interest. This means the result has to be `100 * 1.06 ** 6`, so the solution code would be.
-    
+
     *** =solution
     ```{python}
     # Calculate the future value of 100 dollar: result
     result = 100 * 1.06 ** 6
-    
+
     # Print out the result
     print(result)
     ```
@@ -30,7 +30,7 @@ The SCT might look something like this,
     success_msg("Great!")
     ```
 
-You can learn about `test_object()` and `test_function()` in the other articles, so those won't be deatiled here. Let's focus on `test_operator()` instead. This function will extract the first operator group from the solution environment (`100 * 1.06 ** 6`) and compare this with the first operator group in the student environment. It will compare three things:
+You can learn about `test_object()` and `test_function()` in the other articles, so those won't be deatiled here. Let's focus on `test_operator()` instead. This function will extract the first operator group from the solution code (`100 * 1.06 ** 6`), run it in the solution process, and compare the result with the result from running the first operator in the student code in the student process. In total, three steps will be tested:
 
 - Did the student define enough operations?
 - Does the student use the same operators as the solution?
@@ -46,5 +46,7 @@ You can learn about `test_object()` and `test_function()` in the other articles,
     test_function("print")
     success_msg("Great!")
     ```
- 
+
 This SCT will be more forgiving, but the result is still checked with `test_object()` so the student will still have to calculate the correct value. This time, however, it is not checked by `test_operator()` because `do_eval = False`. `used = ["**"]` is used to tell the system to only check on the `**` operator for the first operation group.
+
+**NOTE**: Behind the scenes, `pythonwhat` has to fetch the value of objects from sub-processes. The required 'dilling' and 'undilling' can cause issues for exotic objects. For more information on this and possible errors that can occur, read the [Processes article](https://github.com/datacamp/pythonwhat/wiki/Processes).

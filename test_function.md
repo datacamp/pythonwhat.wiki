@@ -8,7 +8,7 @@
                   not_called_msg=None,
                   incorrect_msg=None)
 
-`test_function()` enables you to test whether the student called a function correctly. The function first tests if the specified function is actually called by the student, and then compares the call with calls of the function in the solution code. Next, it can compare the parameters passed to these functions. Because `test_function()` also uses the student and solution scope, this can be done in a very concise way.
+`test_function()` enables you to test whether the student called a function correctly. The function first tests if the specified function is actually called by the student, and then compares the call with calls of the function in the solution code. Next, it can compare the parameters passed to these functions. Because `test_function()` also uses the student and solution process, this can be done in a very concise way.
 
 ### Example 1
 
@@ -22,7 +22,7 @@ Suppose you want the student to call the `round()` function on pi, as follows:
     # Round pi to 3 digits
     r_pi = round(pi, 3)
     ```
-    
+
 The following SCT tests whether the `round()` function is used correctly:
 
     *** =sct
@@ -31,7 +31,7 @@ The following SCT tests whether the `round()` function is used correctly:
     success_msg("Great job!")
     ```
 
-This is a very robust way to test whether `round()` is used, much more robust when comparing to `test_student_typed()`. `test_function()` tests whether the student has called the function `round()` and checks whether the values of the arguments are the same as in the solution. So in this case, it tests wether `round()` is used with its first argument equal to `3.14159` and the second argument equal to `3`. `test_function()` figures out the values of these arguments from the solution code and the solution scope that corresponds with it. The above SCT would accept all of the following student submissions:
+This is a very robust way to test whether `round()` is used, much more robust when comparing to `test_student_typed()`. `test_function()` tests whether the student has called the function `round()` and checks whether the values of the arguments are the same as in the solution. So in this case, it tests wether `round()` is used with its first argument equal to `3.14159` and the second argument equal to `3`. `test_function()` figures out the values of these arguments from the solution code and the solution processes that corresponds with it. The above SCT would accept all of the following student submissions:
 
 - `round(3.14159, 3)`
 - `pi = 3.14159; dig = 3; round(pi, dig)`
@@ -45,7 +45,7 @@ By default, `test_function()` tests all arguments that are specified in the solu
     success_msg("Great job!")
     ```
 
-will only test whether the first argument's value is `3.14159`. A student submission that is `round(pi, 5)` would also pass this SCT. 
+will only test whether the first argument's value is `3.14159`. A student submission that is `round(pi, 5)` would also pass this SCT.
 
 With `args`, you can also control whether or not to actually check the values that were passed as parameters. Say you only want to check that the function `round()` was called:
 
@@ -90,7 +90,7 @@ To test both these function calls, you'll need the following SCT:
     success_msg("Two in a row, great!")
     ```
 
-The first `test_function()` call, where `index=1`, checks the solution code for the first function call of `round()`, finds it - `round(3.14159, 3)` - and then goes to look through the student code to find a function call of `round()` that matches the arguments. It is perfectly possible that there are 5 function calls of `round()` in the student's submission, and that only the fourth call matches the requirements for `test_function()`. As soon as a function call is found in the student code that passes all tests, `pythonwhat` heads over to the second `test_function()` call, where `index=2`. The same thing happens: the second call of `round()` is found from the solution code, and a match is sought for in the student code. This time, however, the function call that was matched before is now 'blacklisted'; it is not possible that the same function call in the student code causes both `test_function()` calls to pass. 
+The first `test_function()` call, where `index=1`, checks the solution code for the first function call of `round()`, finds it - `round(3.14159, 3)` - and then goes to look through the student code to find a function call of `round()` that matches the arguments. It is perfectly possible that there are 5 function calls of `round()` in the student's submission, and that only the fourth call matches the requirements for `test_function()`. As soon as a function call is found in the student code that passes all tests, `pythonwhat` heads over to the second `test_function()` call, where `index=2`. The same thing happens: the second call of `round()` is found from the solution code, and a match is sought for in the student code. This time, however, the function call that was matched before is now 'blacklisted'; it is not possible that the same function call in the student code causes both `test_function()` calls to pass.
 
 This means that all of the following student submissions would be accepted:
 
@@ -185,11 +185,11 @@ Just like with `test_object()`, evaluated arguments are compared using the `==` 
     df = pd.read_sql_query("SELECT * FROM Album", engine)
 
 And the SCT is:
-    
+
     *** =sct
     test_function("pandas.read_sql_query")
 
-The SCT will fail even if the student uses this exact solution code. The reason being that the `engine` object is compared in the solution and student environment. The engine object is evaluated by `create_engine('sqlite:///Chinook.sqlite')`. As you can try out yourself, `create_engine('sqlite:///Chinook.sqlite') == create_engine('sqlite:///Chinook.sqlite')` will always be `False`, even though they are semantically exactly the same. A better way of testing this code would be:
+The SCT will fail even if the student uses this exact solution code. The reason being that the `engine` object is compared in the solution and student process. The engine object is evaluated by `create_engine('sqlite:///Chinook.sqlite')`. As you can try out yourself, `create_engine('sqlite:///Chinook.sqlite') == create_engine('sqlite:///Chinook.sqlite')` will always be `False`, even though they are semantically exactly the same. A better way of testing this code would be:
 
     *** =sct
     test_correct(
@@ -197,4 +197,6 @@ The SCT will fail even if the student uses this exact solution code. The reason 
         lambda: test_function("pandas.read_sql_query", do_eval=False)
     )
 
-This SCT will not do exactly the same, but it will test enough in practice 99% of the time. Check out [the section about Object equality](https://github.com/datacamp/pythonwhat/wiki/test_object#object-equality) for complex objects that DO have a good equality implementation.
+This SCT will not do exactly the same, but it will test enough in practice 99% of the time. Check out [the section about Object equality](https://github.com/datacamp/pythonwhat/wiki/test_object#object-equality) for complex objects that do have a good equality implementation.
+
+**NOTE**: Behind the scenes, `pythonwhat` has to fetch the value of objects from sub-processes. The required 'dilling' and 'undilling' can cause issues for exotic objects. For more information on this and possible errors that can occur, read the [Processes article](https://github.com/datacamp/pythonwhat/wiki/Processes).

@@ -22,13 +22,13 @@ Suppose you want the student to implement an algorithm that calculates fibonacci
     ```
 
 An SCT to accompany this exercise could be the following:
-    
+
     *** =sct
     ```{python}
     def test_for_iter():
         "You have to iterate over `range(2, 20)`"
-        test_function("range", 
-                      not_called_msg=msg, 
+        test_function("range",
+                      not_called_msg=msg,
                       incorrect_msg=msg)
 
     def test_for_body():
@@ -44,14 +44,14 @@ An SCT to accompany this exercise could be the following:
     ```
 
 
-Notice that two self-defined functions, `test_for_iter()` and `test_for_body()` are used to specify the sub-SCTs for the different parts in the `for` loop. With `index = 1`, you tell `pythonwhat` that you want to check the first `for` loop you find in the student submission with the first `for` loop in the solution. 
+Notice that two self-defined functions, `test_for_iter()` and `test_for_body()` are used to specify the sub-SCTs for the different parts in the `for` loop. With `index = 1`, you tell `pythonwhat` that you want to check the first `for` loop you find in the student submission with the first `for` loop in the solution.
 
 
 The `for_iter` part of `test_for_loop()` tests whether the loop with index 1 loops over the correct range. The tests in this sub-SCT are run on the sequence part of the loop. In this case a single function, `test_function()` is used. The sequence part of the first loop of the student's code is extracted, and compared with the same part in the solution code (`range(2,20)`)`.
 
-The `body` part of `test_for_loop()` tests whether `fib` is updated correctly. The tests in this sub-SCT are run on the body of the loop. The `test_object_after_expression()`. This function will test an object after the active expression is run in the student and solution environment. In this case it will check if `fib` is updated the same in the student and solution environment after one loop through the body of the `for`. Two important arguments for `test_object_after_expression()` are:
-     
-- `extra_env = { "fib": [0, 1, 1, 2] }`: when running the body of the for loop, the environments will be updated with this extra environment. In this case this means that before the body is ran, `fib` will be initialised to `[0, 1, 1, 2]`. 
-- `context_vals = [4]`: this argument contains the values of the loop's variable. In the solution code, for example, there will be one: `n`. This means that `n` will be initialised to `4` in the solution environment when the body of the for loop is run. We could name `n` anything we want in the student environment, as long as the functionality remains the same.
+The `body` part of `test_for_loop()` tests whether `fib` is updated correctly. The tests in this sub-SCT are run on the body of the loop. The `test_object_after_expression()`. This function will test an object after the active expression is run in the student and solution process. In this case it will check if `fib` is updated the same in the student and solution process after one loop through the body of the `for`. Two important arguments for `test_object_after_expression()` are:
+
+- `extra_env = { "fib": [0, 1, 1, 2] }`: when running the body of the for loop, the process will be updated with these extra environment variables. In this case this means that before the body is ran, `fib` will be initialised to `[0, 1, 1, 2]`.
+- `context_vals = [4]`: this argument contains the values of the loop's variable. In the solution code, for example, there will be one: `n`. This means that `n` will be initialised to `4` in the solution process when the body of the for loop is run. The student can give any name to `n`, as long as the functionality remains the same.
 
 You may have noticed that the helper functions that are used within `test_for_loop()` contain feedback messages as well. When they are used within a `test_for_loop()`, these messages will automatically be extended with "in the ___ of the `for` loop on line ___.". To avoid this extension, you could set the option `expand_message = False` in `test_for_loop()`.

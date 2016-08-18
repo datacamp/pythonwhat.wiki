@@ -5,7 +5,7 @@
                  orelse=None,
                  expand_message=True)
 
-`test_if_else()` allows you to robustly check `if` statements, optionally extended with `elif` and `else` components. For each of the components of an if-else construct `test_if_else()` takes several 'sub-SCTs'. These 'sub-SCTs', that you have to pass in the form of lambda functions or through a function that defines all tests, are executed on these separate parts of the submission. 
+`test_if_else()` allows you to robustly check `if` statements, optionally extended with `elif` and `else` components. For each of the components of an if-else construct `test_if_else()` takes several 'sub-SCTs'. These 'sub-SCTs', that you have to pass in the form of lambda functions or through a function that defines all tests, are executed on these separate parts of the submission.
 
 ### Example 1
 
@@ -18,7 +18,7 @@ Suppose an exercise asks the student to code up the following if-else construct:
 
     # If a < 5, print out "It's small", else print out "It's big"
     if a < 5:
-      
+
     else:
       print("It's big")
     ```
@@ -46,7 +46,7 @@ You can thus write our SCT as follows. Notice that for the `test` argument a fun
 
 #### The `test` part
 
-Have a look at the `sct_on_condition_test()`, that is used to specify the sub-SCT for the `test` part of the if-else-construct, so `a < 5`. It contains three calls of the `test_expression_result` function. These functions are executed in a 'narrow scope' that only considers the condition of the student, and the condition of the solution.
+Have a look at the `sct_on_condition_test()`, that is used to specify the sub-SCT for the `test` part of the if-else-construct, so `a < 5`. It contains three calls of the `test_expression_result` function. These functions are executed in a 'narrow scope' that only considers the condition of the student code, and the condition of the solution code.
 
 More specifically, `test_expression_result({"a": 5})` will check whether executing the `if` condition that the student coded when `a` equals 5 leads to the same result as executing the `if` condition that is coded in the solution when `a` equals 5. That way, you can robustly check the validity of the `if` test. There are three `test_expression_result()` calls to see if the condition makes sense for different inputs.
 
@@ -54,5 +54,5 @@ Suppose that the student incorrectly used the condition `a < 6` instead of `a < 
 
 #### The `body` and `orelse` parts
 
-In a similar way, the functions that are used as lambda functions in both the `body` and `orelse` part, will also be executed in a 'narrow scope', where only the `body` and `orelse` part of the student's submission and the solution are used. 
+In a similar way, the functions that are used as lambda functions in both the `body` and `orelse` part, will also be executed in a 'narrow scope', where only the `body` and `orelse` part of the student's submission and the solution are used.
 

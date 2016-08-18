@@ -22,7 +22,7 @@ In more advanced courses, you'll sometimes want students to define their own fun
 1. The argument names of the function (including if the correct defaults are used)
 2. The body of the functions (does it output correctly, are the correct functions used)
 3. The return value with a certain input
-4. The output value with a certain input 
+4. The output value with a certain input
 
 ### Example 1
 
@@ -47,7 +47,7 @@ You could test the function like this:
     # function definition.
 
     # Test the function, see that the defaults of the arguments are the same.
-    # For this function, we don't care about the argument names of the function. 
+    # For this function, we don't care about the argument names of the function.
     # Note: generally, we DO care about the names of the arguments, since they can
     # be used as keywords. arg_defaults and arg_names will be set to True by default.
 
@@ -61,7 +61,7 @@ You could test the function like this:
     # can almost always be overwritten.
 
     # We want to test whether the function returns the correct things with certain inputs.
-    
+
     test_function_definition("to_decimal", arg_names = False, arg_defaults = False, # Already tested this
         results = [
             (1001101, 2),
@@ -69,7 +69,7 @@ You could test the function like this:
     )
 
     # This will run to_decimal(1001101, 2) and to_decimal(1212357, 8) in student and solution
-    # environment, and match the results. If they don't match, a feedback message will be generated.
+    # process, and match the results. If they don't match, a feedback message will be generated.
     # Note: here we've set arg_defaults to False, because we already tested this in the first
     # test_function_definition.
 
@@ -82,15 +82,15 @@ You could test the function like this:
     )
 
     # This will run to_decimal(1234, 6) and to_decimal(8888888, 9) in solution and student
-    # environment and compare their printed output.
+    # process and compare their printed output.
 
     # Finally, we might want them to use a certain function. For this we can do tests specifically
     # on the body of the function. Remember you can use lambda functions or custom functions for this
     # (also see wiki about test_if_else(), test_for_loop() and test_while_loop().
 
-    test_function_definition("to_decimal", arg_names = False, arg_defaults = False, # Already tested this 
+    test_function_definition("to_decimal", arg_names = False, arg_defaults = False, # Already tested this
         body = lambda: test_function("sum", args = [], incorrect_msg = "you should use the `sum()` function."))
-    
+
     # This will test the body of the function definition, and see if the function sum() is used.
     # Note that the generated feedback will be preceded by: 'In your definition of `to_decimal()`, ...'
     # So if the last test doesn't pass, this feedback will be generated:
@@ -105,7 +105,7 @@ in the global scope. This is something which would require architectural changes
 
 ### Example 2: User-defined errors
 
-In some cases, you'll want the student to code resilience against incorrect inputs or behavior. To test this, you can use the `errors`, `no_error_msg` and `wrong_error_msg` arguments. The first is similar to `results`, and specifies the input arguments as a list of tuples or a list of lists, that have to generate an error. With `no_error_msg` you can control the message that is presented if running one of these argument sets does not generate an error, while it should. With `wrong_error_msg`, you control the message that is presented if the type of the error (or exception) that is thrown does not correspond to the type that is thrown when the function is called in the solution environment.
+In some cases, you'll want the student to code resilience against incorrect inputs or behavior. To test this, you can use the `errors`, `no_error_msg` and `wrong_error_msg` arguments. The first is similar to `results`, and specifies the input arguments as a list of tuples or a list of lists, that have to generate an error. With `no_error_msg` you can control the message that is presented if running one of these argument sets does not generate an error, while it should. With `wrong_error_msg`, you control the message that is presented if the type of the error (or exception) that is thrown does not correspond to the type that is thrown when the function is called in the solution process.
 
 Suppose you want the student to code up a function `inc`, that increments a number if it's positive. If it's not, you want the function to raise a `ValueError`. A solution could look like this:
 
@@ -146,3 +146,4 @@ the SCT will see it's incorrect and throw the message: _Calling `inc(-1)` should
 
 Currently, there isn't a way to test the actual message you pass with errors you raise.
 
+**NOTE**: Behind the scenes, `pythonwhat` has to fetch the value of objects from sub-processes. The required 'dilling' and 'undilling' can cause issues for exotic objects. For more information on this and possible errors that can occur, read the [Processes article](https://github.com/datacamp/pythonwhat/wiki/Processes).
