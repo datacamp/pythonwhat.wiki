@@ -1,5 +1,5 @@
 
-	def test_lambda_function(index,
+    def test_lambda_function(index,
                              arg_names=True,
                              arg_defaults=True,
                              body=None,
@@ -19,33 +19,33 @@ With `test_function_definition()`, you can only test user-defined functions that
 
 Suppose we want the student to code a lambda function that takes two arguments, `word` and `echo`, the latter of which should have default value 1. The lambda function should return the product of `word` and `echo`. A solution to this challenge could be the following:
 
-	*** =solution
-	```{python}
-	echo_word = lambda word, echo = 1: word * echo
-	```
+    *** =solution
+    ```{python}
+    echo_word = lambda word, echo = 1: word * echo
+    ```
 
 To test this lambda function definition, you can use the following SCT:
 
-	*** =sct
-	```
-	test_lambda_function(1,
+    *** =sct
+    ```
+    test_lambda_function(1,
                      body = lambda: test_student_typed('word'),
                      results = ["lam('test', 2)"],
                      errors = ["lam('a', '2')"])
-	```
+    ```
 
 With `1`, we tell `pythonwhat` to test the first lambda function it comes across. Through body, we can specify sub-SCTs to be tested on the body of the lambda function (similar to how `test_function_definition` does it). With `results` and `errors`, you can test the lambda function definition for different input arguments. Notice here that you have to specify a list of function calls as a string. The function you have to call is `lam()`; behind the scenes, this `lam` will be replaced by the actual lambda function the student and solution defined. This means that `lam('test', 2)` will be converted into:
 
-	```
-	(lambda word, echo = 1: word * echo)('test', 2)
-	```
+    ```
+    (lambda word, echo = 1: word * echo)('test', 2)
+    ```
 
 That way, the system can run the function call, and compare the results between function and solution. Things work the same way for `errors`.
 
 As usual, the `test_lambda_function()` will generate a bunch of meaningful automated messages depending on which error the student made (you can override all these messages through the `*_msg` argument):
 
-	submission: <empty>
-	feedback: "The system wants to check the first lambda function you defined but hasn't found it."
+    submission: <empty>
+    feedback: "The system wants to check the first lambda function you defined but hasn't found it."
 
     submission: echo_word = lambda wrd: wrd * 1
     feedback: "You should define the first lambda function with 2 arguments, instead got 1."
