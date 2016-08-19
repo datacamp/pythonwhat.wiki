@@ -44,7 +44,6 @@ That way, the system can run the function call, and compare the results between 
 
 As usual, the `test_lambda_function()` will generate a bunch of meaningful automated messages depending on which error the student made (you can override all these messages through the `*_msg` argument):
 
-	```
 	submission: <empty>
 	feedback: "The system wants to check the first lambda function you defined but hasn't found it."
 
@@ -71,7 +70,6 @@ As usual, the `test_lambda_function()` will generate a bunch of meaningful autom
 
     submission: echo_word = lambda word, echo = 1: word * echo
     feedback: "Great job!" (pass)
-	```
 
 
 ### What about testing usage?
