@@ -4,6 +4,8 @@
 
 [**Processes**](https://github.com/datacamp/pythonwhat/wiki/Processes)
 
+[**Sub-SCTs**](https://github.com/datacamp/pythonwhat/wiki/Processes)
+
 ***
 
 [**test_mc**](https://github.com/datacamp/pythonwhat/wiki/test_mc)
