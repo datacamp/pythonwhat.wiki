@@ -4,7 +4,7 @@
 
 [**Processes**](https://github.com/datacamp/pythonwhat/wiki/Processes)
 
-[**Sub-SCTs**](https://github.com/datacamp/pythonwhat/wiki/Processes)
+[**Sub-SCTs**](https://github.com/datacamp/pythonwhat/wiki/Sub-SCTs)
 
 ***
 
