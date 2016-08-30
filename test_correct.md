@@ -8,7 +8,7 @@ To accomplish this, the lambda function in `check` is executed silently, so that
 ### Example 1
 
 As an example, suppose you want the student to calculate the mean of a Numpy array `arr` and store it in `res`. A possible solution could be:
-    
+
     *** =solution
     ```{python}
     # Import numpy and create array
@@ -28,7 +28,7 @@ You want the SCT to pass when the student manages to store the correct value in 
     success_msg("You own numpy!")
     ```
 
-Notice that you have to use lambda functions to use Python as a functional programming language. 
+Notice that you have to use lambda functions to use Python as a functional programming language.
 Let's go over what happens when the student submits different pieces of code:
 
 - The student submits `result = np.mean(arr)`, exactly the same as the solution. `test_correct()` executes the first lambda function, `test_object('result')`. This test passes, so `test_correct()` is exited and `test_function()` is not executed. The SCT passes.
@@ -42,7 +42,7 @@ You can also use `test_correct()` with entire 'sub-SCTs' that are composed of se
 
 ### Why to use `test_correct()`
 
-You will find that `test_correct()` is an extremely powerful function to allow for different ways of solving the same problem. You can use `test_correct()` to check the end result of a calculation. If the end result is correct, you can go ahead and accept the entire exercise. If the end result is incorrect, you can use the `diagnose` part of `test_correct()` to dig a little deeper. 
+You will find that `test_correct()` is an extremely powerful function to allow for different ways of solving the same problem. You can use `test_correct()` to check the end result of a calculation. If the end result is correct, you can go ahead and accept the entire exercise. If the end result is incorrect, you can use the `diagnose` part of `test_correct()` to dig a little deeper.
 
 It is also perfectly possible to use `test_correct()` inside another `test_correct()`, although things can get funky with the lambda functions in this case.
 
