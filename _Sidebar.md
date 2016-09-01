@@ -44,6 +44,8 @@
 
 [**test_while_loop**](https://github.com/datacamp/pythonwhat/wiki/test_while_loop)
 
+[**test_object_after_expression**](https://github.com/datacamp/pythonwhat/wiki/test_object_after_expression)
+
 [**test_with**](https://github.com/datacamp/pythonwhat/wiki/test_with)
 
 [**test_function_definition**](https://github.com/datacamp/pythonwhat/wiki/test_function_definition)
