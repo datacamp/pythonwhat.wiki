@@ -53,3 +53,6 @@
 [**test_lambda_function**](https://github.com/datacamp/pythonwhat/wiki/test_lambda_function)
 
 [**test_comprehension**](https://github.com/datacamp/pythonwhat/wiki/test_comprehension)
+
+[**test_try_except**](https://github.com/datacamp/pythonwhat/wiki/test_try_except)
+
