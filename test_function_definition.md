@@ -64,8 +64,8 @@ You could test the function like this:
 
     test_function_definition("to_decimal", arg_names = False, arg_defaults = False, # Already tested this
         results = [
-            (1001101, 2),
-            (1212357, 8)]
+            [1001101, 2],
+            ]1212357, 8]
     )
 
     # This will run to_decimal(1001101, 2) and to_decimal(1212357, 8) in student and solution
@@ -77,8 +77,8 @@ You could test the function like this:
 
     test_function_definition("to_decimal", arg_names = False, arg_defaults = False, # Already tested this
         outputs = [
-            (1234, 6),
-            (8888888, 9)]
+            [1234, 6],
+            [8888888, 9]
     )
 
     # This will run to_decimal(1234, 6) and to_decimal(8888888, 9) in solution and student
