@@ -8,6 +8,7 @@
                                  errors=None,
                                  not_called_msg=None,
                                  nb_args_msg=None,
+                                 other_args_msg=None,
                                  arg_names_msg=None,
                                  arg_defaults_msg=None,
                                  wrong_result_msg=None,
@@ -109,7 +110,7 @@ In some cases, you'll want the student to code resilience against incorrect inpu
 
 Suppose you want the student to code up a function `inc`, that increments a number if it's positive. If it's not, you want the function to raise a `ValueError`. A solution could look like this:
 
-    *** solution
+    *** =solution
     ```{python}
     def inc(num):
         if num < 0:
@@ -146,4 +147,41 @@ the SCT will see it's incorrect and throw the message: _Calling `inc(-1)` should
 
 Currently, there isn't a way to test the actual message you pass with errors you raise.
 
-**NOTE**: Behind the scenes, `pythonwhat` has to fetch the value of objects from sub-processes. The required 'dilling' and 'undilling' can cause issues for exotic objects. For more information on this and possible errors that can occur, read the [Processes article](https://github.com/datacamp/pythonwhat/wiki/Processes).
+### Example 3: `*args` and `**kwargs`
+
+When defining a function in Python, it also possible to specify so-called 'unordered non-keyword arguments', with a `*`, and 'unordered keyword arguments'. Typically, these are called `args` and `kwargs` respectively, but this is not required.
+
+Have a look at the following example:
+
+    *** =solution
+    ```{python}
+    def my_fun(x, y = 4, z = ['a', 'b'], *args, **kwargs):
+        k = len(args)
+        l = len(kwargs)
+        print("just checking")
+        return k + l
+    ```
+
+An SCT to check this function definition:
+
+    *** =sct
+    ```{python}
+    def inner_test():
+        context = ['r', 's', ['c', 'd'], ['t', 'u'], {'a': 2, 'b': 3, 'd':4}]
+        test_object_after_expression('k', context_vals = context)
+        test_object_after_expression('l', context_vals = context)
+    test_function_definition("my_fun", body = inner_test,
+            results = [{'args': ['r', 's', ['c', 'd'], 't', 'u', 'v'], 'kwargs': {'a': 2, 'b': 3, 'd': 4}}],
+            outputs = [{'args': ['r', 's', ['c', 'd'], 't', 'u', 'v'], 'kwargs': {'a': 2, 'b': 3, 'd': 4}}])
+    ```
+
+There are different things to note:
+
+- By default, the names of the `*` argument and the `**` argument are checked, if they are defined in the solution. This is controlled through `arg_names`, just like for 'regular' arguments. To override the automatic message that is thrown if the `*` or `**` arg is not specified or not appropriately named, use `other_args_msg`.
+- The `*` and `**` args are also part of the context values that you can specify in 'inner tests'. They are appended to the normal arguments: first the `*`, then the `**` argument. You can see in the `context` object, that the penultimate element is used to specify the `*args` argument, and the last element, a dictionary, is used to specify the `**` argument.
+- Before, you saw that `results`, `outputs`, and `errors` should be a list of lists, where the inner list is the list of arguments. To also cater for explicitly keyworded arguments, you can also specify a list of dictionaries. Each dictionary represents one call of the user-defined fucntion and should contain two elements: `'args'` and `'kwargs'`. Behind the scenes, the function will be called as: `my_fun([*d['args'], **d['kwargs']])`, where `d` is the two-key dictionary.
+
+
+### Sidenote
+
+Behind the scenes, `pythonwhat` has to fetch the value of objects from sub-processes. The required 'dilling' and 'undilling' can cause issues for exotic objects. For more information on this and possible errors that can occur, read the [Processes article](https://github.com/datacamp/pythonwhat/wiki/Processes).
