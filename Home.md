@@ -55,6 +55,8 @@ The remainder of the wiki goes over every test function that `pythonwhat` featur
 - For loops: [test_for_loop()](https://github.com/datacamp/pythonwhat/wiki/test_for_loop)
 - While loops: [test_while_loop()](https://github.com/datacamp/pythonwhat/wiki/test_while_loop)
 - Test value of object after expression: [test_object_after_expression()](https://github.com/datacamp/pythonwhat/wiki/test_object_after_expression)
+- Test output of an expression: [test_expression_output()](https://github.com/datacamp/pythonwhat/wiki/test_expression_output)
+- Test result of an expression: [test_expression_result()](https://github.com/datacamp/pythonwhat/wiki/test_expression_result)
 - Context managers, the with statement: [test_with()](https://github.com/datacamp/pythonwhat/wiki/test_with)
 - Test user-defined functions: [test_function_definition()](https://github.com/datacamp/pythonwhat/wiki/test_function_definition)
 - Test lambda function definitions: [test_lambda_function()](https://github.com/datacamp/pythonwhat/wiki/test_lambda_function)

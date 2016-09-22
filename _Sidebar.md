@@ -46,6 +46,10 @@
 
 [**test_object_after_expression**](https://github.com/datacamp/pythonwhat/wiki/test_object_after_expression)
 
+[**test_expression_output**](https://github.com/datacamp/pythonwhat/wiki/test_expression_output)
+
+[**test_expression_result**](https://github.com/datacamp/pythonwhat/wiki/test_expression_result)
+
 [**test_with**](https://github.com/datacamp/pythonwhat/wiki/test_with)
 
 [**test_function_definition**](https://github.com/datacamp/pythonwhat/wiki/test_function_definition)
