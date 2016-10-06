@@ -148,7 +148,7 @@ In this case, you get the following feedback for different submissions:
 
 An example here won't be necessary, because it works the exact same way as in Example 1, with the only difference that in automated feedback, "list comprehension" is replaced with "generator expression".
 
-## Example 3: Dictionary Comprehensions
+### Example 3: Dictionary Comprehensions
 
 Suppose you want the student to code a dictionary comprehension like below:
 
