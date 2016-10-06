@@ -39,7 +39,7 @@ The following SCT tests whether the `round()` function is used correctly:
     success_msg("Great job!")
     ```
 
-`test_function()` tests whether the student has called the function `round()` and checks whether the values of the arguments are the same as in the solution. So in this case, it tests whether `round()` is used and the `number` and `ndigits` parameters, that `round()` expects, are specified correctly, i.e. equal to `3.14159` and `3` respectively. `test_function()` figures out the values of these arguments from the solution code and the solution process that corresponds with it. The above SCT would accept all of the following student submissions:
+`test_function_v2()` tests whether the student has called the function `round()` and checks whether the values of the arguments are the same as in the solution. So in this case, it tests whether `round()` is used and the `number` and `ndigits` parameters, that `round()` expects, are specified correctly, i.e. equal to `3.14159` and `3` respectively. `test_function_v2()` figures out the values of these arguments from the solution code and the solution process that corresponds with it. The above SCT would accept all of the following student submissions:
 
 - `round(3.14159, 3)`
 - `round(number=3.14159, 3)`
@@ -53,7 +53,7 @@ In `params`, you have to explicitly list all the parameters that you want to tes
 
     *** =sct
     ```{python}
-    test_function("round", params=["number"])
+    test_function_v2("round", params=["number"])
     success_msg("Great job!")
     ```
 
@@ -63,11 +63,11 @@ If you specify `params` to be an empty list, which is the default, you are simpl
 
     *** =sct
     ```{python}
-    test_function("round") # same as test_function("round", params=[])
+    test_function_v2("round") # same as test_function_v2("round", params=[])
     success_msg("Great job!")
     ```
 
-`test_function()` will automatically generate meaningful feedback, but you can also override these messages through the different `*_msg` parameters that `test_function_v2()` features:
+`test_function_v2()` will automatically generate meaningful feedback, but you can also override these messages through the different `*_msg` parameters that `test_function_v2()` features:
 
 - `not_called_msg`: message if the student didn't call the specified function or didn't call the specified function often enough (if you're testing multiple calls of the same function in the same submission).
 - `params_not_matched_msg`: message if the function call of the student was invalid, i.e. if the way of specifying the different parameters was invalid.
@@ -78,12 +78,12 @@ Below is an example of an SCT that specified all feedback messages. This is not 
 
     *** =sct
     ```{python}
-    test_function("round", params=["number", "ndigits"]
-                  not_called_msg="You did not call `round()` to round the irrational number, `pi`.",
-                  params_not_matched_msg="Are you sure you correctly called the `round()` function?",
-                  params_not_specified_msg="Make sure to specify both the `number` and `ndigits` parameter!",
-                  incorrect_msg=["Make sure to correctly specify `number`; it should be `pi`, or `3.14159`.",
-                                   "Have you specified `ndigits` so that `pi` is rounded to 3 digits?"])
+    test_function_v2("round", params=["number", "ndigits"]
+                     not_called_msg="You did not call `round()` to round the irrational number, `pi`.",
+                     params_not_matched_msg="Are you sure you correctly called the `round()` function?",
+                     params_not_specified_msg="Make sure to specify both the `number` and `ndigits` parameter!",
+                     incorrect_msg=["Make sure to correctly specify `number`; it should be `pi`, or `3.14159`.",
+                                    "Have you specified `ndigits` so that `pi` is rounded to 3 digits?"])
     success_msg("Great job!")
     ```
 
@@ -105,12 +105,12 @@ To test both these function calls, you'll need the following SCT:
 
     *** =sct
     ```{python}
-    test_function("round", params=["number","ndigits"], index=1)
-    test_function("round", params=["number","ndigits"], index=2)
+    test_function_v2("round", params=["number","ndigits"], index=1)
+    test_function_v2("round", params=["number","ndigits"], index=2)
     success_msg("Two in a row, great!")
     ```
 
-The first `test_function()` call, where `index=1`, checks the solution code for the first function call of `round()`, finds it - `round(3.14159, 3)` - and then goes to look through the student code to find a function call of `round()` that matches the arguments. It is perfectly possible that there are 5 function calls of `round()` in the student's submission, and that only the fourth call matches the requirements for `test_function()`. As soon as a function call is found in the student code that passes all tests, `pythonwhat` heads over to the second `test_function()` call, where `index=2`. The same thing happens: the second call of `round()` is found from the solution code, and a match is sought for in the student code. This time, however, the function call that was matched before is now 'blacklisted'; it is not possible that the same function call in the student code causes both `test_function()` calls to pass.
+The first `test_function_v2()` call, where `index=1`, checks the solution code for the first function call of `round()`, finds it - `round(3.14159, 3)` - and then goes to look through the student code to find a function call of `round()` that matches the arguments. It is perfectly possible that there are 5 function calls of `round()` in the student's submission, and that only the fourth call matches the requirements for `test_function_v2()`. As soon as a function call is found in the student code that passes all tests, `pythonwhat` heads over to the second `test_function_v2()` call, where `index=2`. The same thing happens: the second call of `round()` is found from the solution code, and a match is sought for in the student code. This time, however, the function call that was matched before is now 'blacklisted'; it is not possible that the same function call in the student code causes both `test_function_v2()` calls to pass.
 
 This means that all of the following student submissions would be accepted:
 
@@ -146,9 +146,9 @@ The following solution and SCT implement this train of thought (custom feedback 
 
     *** =sct
     ```{python}
-    test_function("round",
-                  params=["number", "ndigits"],
-                  do_eval=[True, None])
+    test_function_v2("round",
+                     params=["number", "ndigits"],
+                     do_eval=[True, None])
     success_msg("Great job!")
     ```
 
@@ -166,10 +166,10 @@ If you're testing whether function calls of particular packages are used correct
 
     *** =sct
     ```{python}
-    test_function("matplotlib.pyplot.show")
+    test_function_v2("matplotlib.pyplot.show")
     ```
 
-The `test_function()` call can handle it when a student used aliases for the python packages (all `import` and `import * from *` calls are supported). In case there is an error, `test_function()` will automatically generated a feedback message that uses the alias that the student used.
+The `test_function_v2()` call can handle it when a student used aliases for the python packages (all `import` and `import * from *` calls are supported). In case there is an error, `test_function_v2()` will automatically generated a feedback message that uses the alias that the student used.
 
 **NOTE:** No matter how you import the function, you always have to refer to the function with its full name, e.g. `package.subpackage1.subpackage2.function`.
 
@@ -185,7 +185,7 @@ Suppose, for the sake of example, that `test_function_v2()` can't find a signatu
     ```{python}
     sig = sig_from_params(param("number", param.POSITIONAL_OR_KEYWORD),
                           param("ndigits", param.POSITIONAL_OR_KEYWORD, default=0))
-    test_function("round", params=["number", "ndigits"], signature=sig)
+    test_function_v2("round", params=["number", "ndigits"], signature=sig)
     ```
 
 `param` is an alias of the `Parameter` class that's inside the `inspect` module. You can pass `sig_from_params()` as many parameters as you want. The first argument of `param()` should be the name of the parameter, the second argument should be the 'kind' of parameter. `param.POSITIONAL_OR_KEYWORD` tells `test_function_v2` that the parameter can be specified either through a positional argument or through a keyword argument. Other common possibilities are `param.POSITIONAL_ONLY` and `param.KEYWORD_ONLY` (for a full list, refer to the [Python docs on `inspect`](https://docs.python.org/3.4/library/inspect.html#inspect.Parameter)). The third, optional argument, allows you to specify a default value for the parameter.
@@ -194,7 +194,7 @@ Suppose, for the sake of example, that `test_function_v2()` can't find a signatu
 
 ### Example 6: Methods
 
-Python also features methods, i.e. functions that are called on objects. For testing such a thing, you can also use `test_function()`. Consider the following solution code, that creates a connection to an SQLite Database with `sqlalchemy`.
+Python also features methods, i.e. functions that are called on objects. For testing such a thing, you can also use `test_function_v2()`. Consider the following solution code, that creates a connection to an SQLite Database with `sqlalchemy`.
 
     *** =solution
     ```{python}
@@ -212,12 +212,12 @@ stmt = select([census])
     connection.execute(stmt).fetchall()
     ```
 
-To test the last chained method calls, you can use the following SCT. Notice from the second `test_function()` call here that you have to describe the entire chain (leaving out the arguments that are passed to `execute()`). This way, you explicitly list the order in which the methods should be called.
+To test the last chained method calls, you can use the following SCT. Notice from the second `test_function_v2()` call here that you have to describe the entire chain (leaving out the arguments that are passed to `execute()`). This way, you explicitly list the order in which the methods should be called.
 
     *** =sct
     ```{python}
-    test_function("connection.execute", params = ["object"], do_eval = False)
-    test_function("connection.execute.fetchall")
+    test_function_v2("connection.execute", params = ["object"], do_eval = False)
+    test_function_v2("connection.execute.fetchall")
     ```
 
 **NOTE**: currently, it is not possible to easily test the arguments inside chained method calls, methods inside arguments, etc. We are working on a massive update of `pythonwhat` to easily support this very customized testing, with virtually no limit to 'how deep you want the tests to go'. More on this later!
@@ -275,7 +275,7 @@ And the SCT is:
 
     *** =sct
     ```
-    test_function("pandas.read_sql_query")
+    test_function_v2("pandas.read_sql_query")
     ```
 
 The SCT will fail even if the student uses this exact solution code. The reason being that the `engine` object is compared in the solution and student process. The engine object is evaluated by `create_engine('sqlite:///Chinook.sqlite')`. As you can try out yourself, `create_engine('sqlite:///Chinook.sqlite') == create_engine('sqlite:///Chinook.sqlite')` will always be `False`, even though they are semantically exactly the same. A better way of testing this code would be:
@@ -283,7 +283,7 @@ The SCT will fail even if the student uses this exact solution code. The reason 
     *** =sct
     test_correct(
         lambda: test_object("df"),
-        lambda: test_function("pandas.read_sql_query", do_eval=False)
+        lambda: test_function_v2("pandas.read_sql_query", do_eval=False)
     )
 
 This SCT will not do exactly the same, but it will test enough in practice 99% of the time. Check out [the section about Object equality](https://github.com/datacamp/pythonwhat/wiki/test_object#object-equality) for complex objects that DO have a good equality implementation.
