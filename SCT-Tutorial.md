@@ -106,6 +106,10 @@ However, there is one important exception for an IFS part: it might contain mult
 For example, `[k for k in range(20) if (k > 5) if (k != 7)]` has two filter statements, `if (k > 5)` and `if (k != 7)`. 
 Because of this, the `ifs` argument of `test_list_comp` takes a list of subtests, each corresponding to the if statement it wants to test (e.g. first, second, third..).
 
+### Overview of test functions that use parts
+
+(TODO: test_function, test_list_comp, test_dict_comp, etc.., diagram for part break-up in each)
+
 Understanding Parts
 -------------------
 
@@ -146,4 +150,9 @@ def inner_list_comp():
 test_list_comp(body = inner_list_comp, 
                comp_iter = lambda: test_function('range'))
 ```
+
+Understanding Context Vals
+--------------------------
+
+(TODO: examples with multiple iterator variables)
 
