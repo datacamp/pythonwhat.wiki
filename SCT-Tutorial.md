@@ -38,9 +38,9 @@ The argument name is simply the name of the part being tested.
 Each subtest is inside of a lambda or new function (e.g. `test_multiple_contexts`, [see Sub-SCTs](Sub-SCTs)), to indicate that `test_list_comp` will run it once it grabs the right part to test. 
 We'll cover each sub-test individually--but for convenience, below is a table listing each part of the list comprehension in the solution.
 
-BODY: `i**2`
-COMP_ITER: `range(0,10)`
-IFS: [`i>2`]
+* BODY: `i**2`
+* COMP_ITER: `range(0,10)`
+* IFS: [`i>2`]
 
 (The IFS part is in a list, because a list comprehension may have multiple if statements. We'll explain below.)
 
@@ -106,5 +106,44 @@ However, there is one important exception for an IFS part: it might contain mult
 For example, `[k for k in range(20) if (k > 5) if (k != 7)]` has two filter statements, `if (k > 5)` and `if (k != 7)`. 
 Because of this, the `ifs` argument of `test_list_comp` takes a list of subtests, each corresponding to the if statement it wants to test (e.g. first, second, third..).
 
+Understanding Parts
+-------------------
 
+(TODO: inline if expression in list comprehension)
+
+*** =solution
+```{python}
+L3 = [i**2 if i> 5 else 0 for i in range(0,10)]
+```
+
+*** =sct
+```{python}
+test_list_comp(comp_iter = lambda: test_expression_result(),
+                         body = lambda: test_if_exp(
+                                   body=lambda: test_student_typed(r"\s*i\*\*2\s*"),
+                                   test= lambda: test_expression_result(context_vals = [6]),
+                                   orelse= lambda: test_expression_result()))
+))
+```
+
+
+Embedded List Comprehensions (Parts of Parts)
+-------------------------------------------------
+
+(TODO: nested list comprehensions, it's parts all the way down!)
+
+
+*** =solution
+```{python}
+matrix = [[col for col in range(3)] for row in range(5)]
+```
+
+*** =sct
+```{python}
+def inner_list_comp():
+    test_list_comp(body = lambda: test_expression_result(context_vals=[2]),
+                   comp_iter = lambda: test_expression_result())
+test_list_comp(body = inner_list_comp, 
+               comp_iter = lambda: test_function('range'))
+```
 
