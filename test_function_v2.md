@@ -275,7 +275,7 @@ And the SCT is:
 
     *** =sct
     ```
-    test_function_v2("pandas.read_sql_query")
+    test_function_v2("pandas.read_sql_query", params = ['sql', 'con'], do_eval = [True, False])
     ```
 
 The SCT will fail even if the student uses this exact solution code. The reason being that the `engine` object is compared in the solution and student process. The engine object is evaluated by `create_engine('sqlite:///Chinook.sqlite')`. As you can try out yourself, `create_engine('sqlite:///Chinook.sqlite') == create_engine('sqlite:///Chinook.sqlite')` will always be `False`, even though they are semantically exactly the same. A better way of testing this code would be:
