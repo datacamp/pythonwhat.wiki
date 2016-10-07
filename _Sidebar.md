@@ -2,6 +2,8 @@
 
 [**Quickstart Guide**](https://github.com/datacamp/pythonwhat/wiki/Quickstart_Guide)
 
+[**SCT Tutorial**](../SCT-Tutorial)
+
 [**Processes**](https://github.com/datacamp/pythonwhat/wiki/Processes)
 
 [**Sub-SCTs**](https://github.com/datacamp/pythonwhat/wiki/Sub-SCTs)
