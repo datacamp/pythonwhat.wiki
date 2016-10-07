@@ -2,7 +2,7 @@
 
 ### What is an inline `if` expression?
 
-An inline `if` expression look like..
+An inline `if` expression looks like..
 
 ```{python}
 x = 'a' if True else 'b'
