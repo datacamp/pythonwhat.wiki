@@ -1,5 +1,5 @@
 
-    test_function(name,
+    test_function_v2(name,
                   index=1,
                   params=None,
                   signature=None,
