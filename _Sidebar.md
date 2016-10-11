@@ -2,7 +2,7 @@
 
 [**Quickstart Guide**](https://github.com/datacamp/pythonwhat/wiki/Quickstart_Guide)
 
-[**SCT Tutorial**](../SCT-Tutorial)
+[**SCT Tutorial**](../wiki/SCT-Tutorial)
 
 [**Processes**](https://github.com/datacamp/pythonwhat/wiki/Processes)
 
