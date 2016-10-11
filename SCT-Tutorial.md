@@ -98,11 +98,21 @@ def test_multiple_contexts():
         test_expression_result(context_vals = [ii])
 ```
 
-In this case, if a student submitted a list comprehension like `[BODY for j in COMP_ITER if j > 3]`, then the subtest would be comparing the code `j > 3` and `i > 2` for the submission and solution, respectively. 
-As setting each variable to a value like 4 will produce the same result (`i > 4` => `4 > 2` == `4 > 3` <= `j > 3`), an instructor may want to test multiple cases for context values.
-The subtest `test_multiple_contexts` does this by using a loop to run 5 cases of `test_expression_result`, with context values ranging from 0 to 4 (i.e. `range(5)`).
+In this case, if a student submitted a list comprehension like 
 
-However, there is one important exception for an IFS part: it might contain multiple filter statements. A filter statement is simply any if statement following the iterator. 
+```{python}
+[BODY for j in COMP_ITER if j > 3]
+``` 
+
+then the subtest would do the following:
+
+* compare the code `j > 3` and `i > 2` for the submission and solution, respectively. 
+* set each variable to context_val, starting at 0, and see if the output of each expression matches. E.g. `(0 > 3) == (0 > 2)`.
+* repeat for context_val from 1 to 4 (e.g. `range(5)`).
+
+Note that `test_multiple_contexts` is called 5 times, once for each context_val ranging from 0 to 4.
+
+There is one important exception for an IFS part: it might contain multiple filter statements. A filter statement is simply any if statement following the iterator. 
 For example, `[k for k in range(20) if (k > 5) if (k != 7)]` has two filter statements, `if (k > 5)` and `if (k != 7)`. 
 Because of this, the `ifs` argument of `test_list_comp` takes a list of subtests, each corresponding to the if statement it wants to test (e.g. first, second, third..).
 
