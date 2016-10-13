@@ -80,3 +80,7 @@ with CONTEXT_TEST as context_var:
 
 ### test_function_definition
 
+```{python}
+def f(a, b):
+    BODY
+```
