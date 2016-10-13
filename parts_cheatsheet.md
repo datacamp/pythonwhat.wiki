@@ -49,10 +49,34 @@ lambda x: BODY
 
 ### test_try_except
 
+```{python}
+try:
+    BODY
+except BaseException:
+    HANDLERS['BaseException']
+except:
+    HANDLERS['all']
+else: 
+    ORELSE
+finally:
+    FINALBODY
+```
+
 ### test_while
+
+```{python}
+while TEST:
+    BODY
+else:
+    ORELSE
+```
 
 ### test_with
 
+```{python}
+with CONTEXT_TEST as context_var:
+    BODY
+```
 
 ### test_function_definition
 
