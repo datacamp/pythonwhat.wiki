@@ -8,6 +8,8 @@
 
 [**Sub-SCTs**](https://github.com/datacamp/pythonwhat/wiki/Sub-SCTs)
 
+[**Parts Cheatsheet**](../wiki/parts_cheatsheet)
+
 ***
 
 [**test_mc**](https://github.com/datacamp/pythonwhat/wiki/test_mc)
