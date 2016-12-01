@@ -1,3 +1,4 @@
+**THIS FUNCTION IS DEPRECATED AND WILL BE REMOVED IN A FUTURE RELEASE**
 
     def test_operator(index=1,
                       eq_condition="equal",
